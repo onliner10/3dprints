@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+.venv-cad/
+dist/
+build/
+
+# Generated simulation & slicer scratch files
+*.gcode
+*.frd
+*.dat
+*.cvg
+*.sta
+*.12d
+*.msh
+*.inp
+*.vtu
+*.vtk
+*.tmp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
