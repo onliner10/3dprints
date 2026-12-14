@@ -105,6 +105,7 @@ def _mesh_step_tet10(
         gmsh.option.setNumber("Mesh.CharacteristicLengthMin", mesh_min_mm)
         gmsh.option.setNumber("Mesh.CharacteristicLengthMax", mesh_max_mm)
         gmsh.option.setNumber("Mesh.ElementOrder", 2)
+        gmsh.option.setNumber("Mesh.SecondOrderLinear", 1)
         gmsh.option.setNumber("Mesh.Optimize", 1)
         gmsh.model.mesh.generate(3)
 

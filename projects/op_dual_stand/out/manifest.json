@@ -1,0 +1,145 @@
+{
+  "params": {
+    "synth_width": 288.0,
+    "synth_depth": 102.0,
+    "synth_body_h": 13.5,
+    "synth_knob_h": 29.0,
+    "decksaver_width": 290.0,
+    "decksaver_depth": 105.0,
+    "decksaver_total_h": 34.0,
+    "felt_thk": 1.0,
+    "tray_clear_depth": 107.0,
+    "front_lip_h_above_felt": 8.0,
+    "rear_stop_h_above_felt": 6.5,
+    "lip_wall_thk": 6.5,
+    "front_lip_x_start": -60.0,
+    "frame_outer_width": 248.0,
+    "cheek_thk": 16.0,
+    "base_y_front": 0.0,
+    "base_y_rear": 246.0,
+    "base_beam_h": 18.0,
+    "t1_angle_deg": 15.0,
+    "t1_y0": 16.0,
+    "t1_z0": 21.0,
+    "t2_angle_deg": 30.0,
+    "t2_y0": 129.0,
+    "t2_z0": 84.0,
+    "bar_depth": 22.0,
+    "bar_thk": 15.0,
+    "tenon_depth": 9.7,
+    "mortise_depth": 10.0,
+    "tenon_margin": 3.0,
+    "ca_clearance": 0.15,
+    "foot_pad_len": 16.0,
+    "foot_pad_w": 11.0,
+    "foot_pad_depth": 1.0
+  },
+  "assembled_step": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/stand_assembled.step",
+  "assembled_stl": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/stand_assembled.stl",
+  "assembled_volume_cm3": 949.52,
+  "assembled_size_mm": [
+    248.0,
+    246.0,
+    146.33
+  ],
+  "collision_check_mm3": {
+    "stand_vs_synths_and_plugs_and_pitchbend": 0.0,
+    "stand_vs_decksavers": 0.0
+  },
+  "tier1_synth_com_mm": [
+    0.0,
+    64.77,
+    41.83
+  ],
+  "tier2_synth_com_mm": [
+    0.0,
+    170.72,
+    116.75
+  ],
+  "tier1_decksaver_com_mm": [
+    0.0,
+    60.5,
+    57.77
+  ],
+  "tier2_decksaver_com_mm": [
+    0.0,
+    162.47,
+    131.03
+  ],
+  "mockups": {
+    "synths_stl": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/mockups/synths_opxy_op1f.stl",
+    "decksavers_stl": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/mockups/decksavers.stl"
+  },
+  "parts": {
+    "01_cheek_left": {
+      "stl": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/parts/01_cheek_left.stl",
+      "step": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/parts/01_cheek_left.step",
+      "size_mm": [
+        146.33,
+        246.0,
+        16.0
+      ],
+      "volume_cm3": 213.21
+    },
+    "02_cheek_right": {
+      "stl": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/parts/02_cheek_right.stl",
+      "step": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/parts/02_cheek_right.step",
+      "size_mm": [
+        146.33,
+        246.0,
+        16.0
+      ],
+      "volume_cm3": 216.91
+    },
+    "03_bar_lower_front": {
+      "stl": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/parts/03_bar_lower_front.stl",
+      "step": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/parts/03_bar_lower_front.step",
+      "size_mm": [
+        235.4,
+        29.5,
+        24.0
+      ],
+      "volume_cm3": 104.02
+    },
+    "04_bar_lower_rear": {
+      "stl": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/parts/04_bar_lower_rear.stl",
+      "step": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/parts/04_bar_lower_rear.step",
+      "size_mm": [
+        235.4,
+        28.5,
+        22.5
+      ],
+      "volume_cm3": 106.08
+    },
+    "05_bar_upper_front": {
+      "stl": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/parts/05_bar_upper_front.stl",
+      "step": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/parts/05_bar_upper_front.step",
+      "size_mm": [
+        235.4,
+        29.5,
+        24.0
+      ],
+      "volume_cm3": 104.02
+    },
+    "06_bar_upper_rear": {
+      "stl": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/parts/06_bar_upper_rear.stl",
+      "step": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/parts/06_bar_upper_rear.step",
+      "size_mm": [
+        235.4,
+        28.5,
+        22.5
+      ],
+      "volume_cm3": 106.08
+    },
+    "07_bar_base_rear": {
+      "stl": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/parts/07_bar_base_rear.stl",
+      "step": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/parts/07_bar_base_rear.step",
+      "size_mm": [
+        235.4,
+        24.0,
+        18.0
+      ],
+      "volume_cm3": 97.69
+    }
+  }
+}
