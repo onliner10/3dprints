@@ -109,9 +109,9 @@
       "time_s": 6719
     },
     "04_bar_lower_rear": {
-      "filament_g": 34.8,
-      "time_str": "2h 31m 45s",
-      "time_s": 9105
+      "filament_g": 34.9,
+      "time_str": "2h 32m 8s",
+      "time_s": 9128
     },
     "05_bar_upper_front": {
       "filament_g": 25.3,
@@ -119,9 +119,9 @@
       "time_s": 6719
     },
     "06_bar_upper_rear": {
-      "filament_g": 34.8,
-      "time_str": "2h 31m 45s",
-      "time_s": 9105
+      "filament_g": 34.9,
+      "time_str": "2h 32m 0s",
+      "time_s": 9120
     },
     "07_bar_base_rear": {
       "filament_g": 17.8,
@@ -129,16 +129,16 @@
       "time_s": 4836
     },
     "TOTAL": {
-      "filament_g": 239.5,
-      "time_s": 65550,
-      "time_str": "18h 12m"
+      "filament_g": 239.6,
+      "time_s": 65588,
+      "time_str": "18h 13m"
     }
   },
   "stability": {
     "A_recommended_opxy_bottom_op1f_top_20N_press": {
-      "total_mass_kg": 1.728,
+      "total_mass_kg": 1.729,
       "system_com_mm": [
-        0.2,
+        0.3,
         107.2,
         66.5
       ],
@@ -146,8 +146,8 @@
       "static_margin_mm": 107.2,
       "static_tipping_angle_deg": 58.2,
       "directional_margins_mm": {
-        "+X": 121.8,
-        "-X": 122.2,
+        "+X": 121.7,
+        "-X": 122.3,
         "+Y": 141.8,
         "-Y": 107.2
       },
@@ -162,18 +162,18 @@
       "warnings": []
     },
     "B_worst_case_opxy_top_op1f_bottom_20N_press": {
-      "total_mass_kg": 1.728,
+      "total_mass_kg": 1.729,
       "system_com_mm": [
-        0.2,
+        0.3,
         126.2,
         79.9
       ],
       "static_is_stable": true,
-      "static_margin_mm": 121.8,
+      "static_margin_mm": 121.7,
       "static_tipping_angle_deg": 56.7,
       "directional_margins_mm": {
-        "+X": 121.8,
-        "-X": 122.2,
+        "+X": 121.7,
+        "-X": 122.3,
         "+Y": 122.8,
         "-Y": 126.2
       },
@@ -188,7 +188,7 @@
       "warnings": []
     },
     "C_storage_both_with_decksavers": {
-      "total_mass_kg": 2.208,
+      "total_mass_kg": 2.209,
       "system_com_mm": [
         0.2,
         121.7,
@@ -214,7 +214,7 @@
       "warnings": []
     },
     "D_asymmetric_only_opxy_on_upper_tier_20N_press": {
-      "total_mass_kg": 1.139,
+      "total_mass_kg": 1.14,
       "system_com_mm": [
         0.4,
         161.1,
@@ -243,14 +243,14 @@
       "tipped_over": false,
       "max_tilt_deg": 0.04,
       "final_tilt_deg": 0.01,
-      "max_lateral_slip_mm": 3.15
+      "max_lateral_slip_mm": 3.05
     }
   },
   "fea": {
     "material": "PLA",
     "e_eff_mpa": 1499.8,
-    "nodes": 22626,
-    "elements_c3d10": 10768,
+    "nodes": 22925,
+    "elements_c3d10": 10933,
     "total_applied_force_n": 44.6,
     "max_displacement_mm": 0.2669,
     "max_displacement_location_mm": [
@@ -260,13 +260,13 @@
     ],
     "effective_stiffness_n_per_mm": 166.9,
     "max_von_mises_mpa": 1.27,
-    "p99_von_mises_mpa": 0.67,
+    "p99_von_mises_mpa": 0.66,
     "safety_factor_xy": 35.3,
     "safety_factor_z_interlayer": 17.3,
     "modal_frequencies_hz": [
-      186.1,
-      282.6,
-      325.3,
+      186.0,
+      282.5,
+      325.2,
       373.1
     ]
   }

@@ -4,18 +4,19 @@
 Key V2 engineering upgrades:
 - Positive Left + Right lateral retention (prevents sideways sliding when plugging/unplugging USB-C
   or 3.5 mm audio cables or bumping the desk!) without touching any ports, pitchbend, or Decksavers:
-  * Rear cradle bars (305 mm, printed flat diagonally at 45 deg on Bambu Lab P1S in ~229x229 mm!)
-    extend out to X = +/-152.5 mm with integral 1 mm felt-lined corner stops:
-    - Left rear corner stop (6.5 mm tall above felt): blocks leftward push when plugging cables on the right.
-    - Right rear corner stop (3.5 mm low under-port stop at u in [95, 108] mm): blocks rightward pull
-      when unplugging cables while staying completely behind & below all right-side jacks/USB-C/power switch.
+  * Rear cradle bars (303 mm, printed flat diagonally at 45 deg on Bambu Lab P1S in ~227x227 mm!)
+    extend out to X = +/-151.5 mm with integral 1 mm felt-lined corner stops:
+    - Left rear corner stop (6.5 mm tall above felt, u in [94, 108] mm): blocks leftward push when plugging cables.
+    - Right rear corner stop (5.5 mm tall above felt, u in [97, 108] mm): blocks rightward pull & centers Decksaver
+      while staying 8.5-10.4 mm behind the real Audio OUT jack (18-20 mm blank rear-right corner vs 15 mm at front
+      where the protruding POWER switch lives!).
   * Clear inner felt-to-felt width = 291.0 mm -> 290 mm Decksaver drops cleanly inside, bare 288 mm synth
     has only +/-1.5 mm lateral play and zero metal-on-PLA contact!
-- Weight-optimized structural truss (~45% less PLA filament than V1!):
-  * 12 mm cheeks with dual sculpted truss/cable windows (front-mid + rear)
-  * Efficient L-section crossbars (15 x 10 mm) with stepped CA-glue mortise-and-tenon / saddle joints
-  * 3 walls / 15% gyroid infill -> ~240-260 g total PLA while maintaining < 0.2 mm FEA deflection,
-    SF_Z > 15x, and full stability across all 4 tipping scenarios (including empty lower tier!).
+- Weight-optimized structural truss (~48% less PLA filament than V1!):
+  * 11 mm cheeks with dual sculpted truss/cable windows (front-mid + rear)
+  * Efficient L-section crossbars (14 x 9.5 mm) with blind CA mortise-and-tenon & top U-saddle joints
+  * 3 walls / 15% gyroid infill -> ~240 g total PLA while maintaining ~0.27 mm FEA deflection,
+    SF_Z > 17x, and even higher anti-tipping stability than V1 across all 4 scenarios!
 - 100% ZERO overhangs > 45 deg across all 7 printable parts (ZERO supports on Bambu Lab P1S).
 """
 
@@ -47,7 +48,7 @@ class StandParams:
     front_lip_h_above_felt: float = 7.5
     rear_stop_h_above_felt: float = 6.5
     left_side_stop_h_above_felt: float = 6.5  # Full rear-left corner stop (zero ports on left)
-    right_side_stop_h_above_felt: float = 3.5  # Low rear-right corner stop (below & behind all I/O jacks!)
+    right_side_stop_h_above_felt: float = 5.5  # Rear-right corner stop at u=97..108 (8.5-10.4 mm behind real Audio OUT!)
     lip_wall_thk: float = 4.5
     side_stop_wall_thk: float = 5.0
 
@@ -377,14 +378,15 @@ def build_crossbar(p: StandParams, name: str, spec: dict, include_clearance: boo
         ]
         part = part + _make_uw_prism_along_x(plane, (-x_lim, -x_stop_in), left_profile)
 
-        # 3. Integral RIGHT SIDE STOP (low 3.5 mm under-port rear-right corner at u in [96, 108] mm ->
-        # stops rightward sliding while staying 4.5 mm behind & well below all right-side jacks & power switch!)
+        # 3. Integral RIGHT SIDE STOP (5.5 mm tall rear-right corner at u in [97, 108] mm ->
+        # holds both synth chassis & Decksaver skirt while staying 8.5-10.4 mm behind the real Audio OUT jack
+        # and keeping the front-right protruding POWER switch 100% open!)
         right_profile = [
-            (96.0, w_top - 1.0),
+            (97.0, w_top - 1.0),
             (u_embed, w_top - 1.0),
             (u_embed, w_right_h),
-            (96.0 + 1.2, w_right_h),
-            (96.0, w_right_h - 1.2),
+            (97.0 + 1.4, w_right_h),
+            (97.0, w_right_h - 1.4),
         ]
         part = part + _make_uw_prism_along_x(plane, (x_stop_in, x_lim), right_profile)
 
@@ -580,8 +582,27 @@ def build_device_mockups(p: StandParams) -> tuple[bd.Part, bd.Part]:
                 bd.extrude(amount=p.synth_knob_h - p.synth_body_h)
             unit = unit + kb.part
 
-        # Right-side I/O plugs & power switch (realistic span u = 18..88 mm, centered w = 6.8 mm, dia 8.0 mm!)
-        for py in (20.0, 38.0, 56.0, 72.0, 86.0):
+        # Exact verified Teenage Engineering right-side I/O layout (u_synth=0 at front edge, 102 mm at rear edge):
+        # - Both OP-XY & OP-1F: protruding 10 mm POWER rocker at u_synth = 15..25 mm (center 20.0 mm)
+        unit = unit + _make_box_in_plane(
+            pl,
+            (p.synth_width / 2.0 - 0.5, p.synth_width / 2.0 + 5.0),
+            (u_shift + 15.0, u_shift + 25.0),
+            (3.5, 10.0),
+        )
+        # - USB-C plug housing (12 x 6.5 mm, 22 mm long): OP-XY u_synth=36.8 mm, OP-1F u_synth=46.5 mm
+        usb_u = 36.8 if is_xy else 46.5
+        unit = unit + _make_box_in_plane(
+            pl,
+            (p.synth_width / 2.0 - 0.5, p.synth_width / 2.0 + 22.0),
+            (u_shift + usb_u - 6.0, u_shift + usb_u + 6.0),
+            (3.5, 10.0),
+        )
+        # - 3.5 mm jacks with conservative chunky Ø10 mm plug barrels (r=5.0 mm, 22 mm long):
+        #   OP-XY: Audio In (48.9), MIDI In (59.3), Multi Out (69.7), Audio Out (80.1 -> 21.9 mm from rear)
+        #   OP-1F: Audio In (71.0), Audio Out (82.0 -> 20.0 mm from rear)
+        jack_us = (48.9, 59.3, 69.7, 80.1) if is_xy else (71.0, 82.0)
+        for py in jack_us:
             with bd.BuildPart() as jack:
                 with bd.BuildSketch(
                     bd.Plane(
@@ -590,7 +611,7 @@ def build_device_mockups(p: StandParams) -> tuple[bd.Part, bd.Part]:
                         z_dir=pl.x_dir,
                     )
                 ):
-                    bd.Circle(radius=4.0)  # 8.0 mm plug barrel diameter
+                    bd.Circle(radius=5.0)  # Conservative chunky Ø10 mm studio plug barrel
                 bd.extrude(amount=22.0)
             unit = unit + jack.part
 

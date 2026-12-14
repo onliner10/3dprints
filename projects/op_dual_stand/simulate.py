@@ -71,7 +71,7 @@ def render_engineering_closeups(out_dir: Path, renders_dir: Path) -> Path:
     pl.add_mesh(stand, color="#3A7CA5", smooth_shading=True, split_sharp_edges=True)
     pl.add_mesh(synths, color="#2B2D42", smooth_shading=True, split_sharp_edges=True)
     pl.add_axes()
-    pl.add_text("Right: All I/O Free + Low 3.5 mm Rear Corner Stop", font_size=11, color="black")
+    pl.add_text("Right: Real TE I/O Free + 5.5 mm Rear Stop (8.5+ mm gap)", font_size=11, color="black")
     pl.camera_position = [(315, 55, 145), (132, 105, 72), (0, 0, 1)]
 
     # 3. Side orthographic view with translucent Decksavers on BOTH tiers

@@ -14,7 +14,7 @@
     "front_lip_h_above_felt": 7.5,
     "rear_stop_h_above_felt": 6.5,
     "left_side_stop_h_above_felt": 6.5,
-    "right_side_stop_h_above_felt": 3.5,
+    "right_side_stop_h_above_felt": 5.5,
     "lip_wall_thk": 4.5,
     "side_stop_wall_thk": 5.0,
     "front_lip_x_start": -60.0,
@@ -42,7 +42,7 @@
   },
   "assembled_step": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/stand_assembled.step",
   "assembled_stl": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/stand_assembled.stl",
-  "assembled_volume_cm3": 460.59,
+  "assembled_volume_cm3": 460.76,
   "assembled_size_mm": [
     303.0,
     249.0,
@@ -115,7 +115,7 @@
         227.12,
         17.0
       ],
-      "volume_cm3": 63.07
+      "volume_cm3": 63.15
     },
     "05_bar_upper_front": {
       "stl": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/parts/05_bar_upper_front.stl",
@@ -135,7 +135,7 @@
         227.12,
         17.0
       ],
-      "volume_cm3": 63.07
+      "volume_cm3": 63.15
     },
     "07_bar_base_rear": {
       "stl": "/home/antigravity/onliner10/3dprints/projects/op_dual_stand/out/parts/07_bar_base_rear.stl",
