@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""Parametric 2-tier desktop stand (V2 Lightweight + Lateral Stops) for Teenage Engineering OP-1 Field & OP-XY.
+"""Parametric 2-tier desktop stand (V3 Sculpted Floating-Arch Cradle) for Teenage Engineering OP-1 Field & OP-XY.
 
-Key V2 engineering upgrades:
-- Positive Left + Right lateral retention (prevents sideways sliding when plugging/unplugging USB-C
-  or 3.5 mm audio cables or bumping the desk!) without touching any ports, pitchbend, or Decksavers:
-  * Rear cradle bars (303 mm, printed flat diagonally at 45 deg on Bambu Lab P1S in ~227x227 mm!)
-    extend out to X = +/-151.5 mm with integral 1 mm felt-lined corner stops:
-    - Left rear corner stop (6.5 mm tall above felt, u in [94, 108] mm): blocks leftward push when plugging cables.
-    - Right rear corner stop (5.5 mm tall above felt, u in [97, 108] mm): blocks rightward pull & centers Decksaver
-      while staying 8.5-10.4 mm behind the real Audio OUT jack (18-20 mm blank rear-right corner vs 15 mm at front
-      where the protruding POWER switch lives!).
-  * Clear inner felt-to-felt width = 291.0 mm -> 290 mm Decksaver drops cleanly inside, bare 288 mm synth
-    has only +/-1.5 mm lateral play and zero metal-on-PLA contact!
-- Weight-optimized structural truss (~48% less PLA filament than V1!):
-  * 11 mm cheeks with dual sculpted truss/cable windows (front-mid + rear)
-  * Efficient L-section crossbars (14 x 9.5 mm) with blind CA mortise-and-tenon & top U-saddle joints
-  * 3 walls / 15% gyroid infill -> ~240 g total PLA while maintaining ~0.27 mm FEA deflection,
-    SF_Z > 17x, and even higher anti-tipping stability than V1 across all 4 scenarios!
-- 100% ZERO overhangs > 45 deg across all 7 printable parts (ZERO supports on Bambu Lab P1S).
+Inspired by boutique sculpted walnut synth stands while engineered for 100% support-free FDM printing
+on Bambu Lab P1S (256 x 256 x 256 mm) and ~250 g total PLA:
+- Organic floating-arch side cheeks (12 mm thick, smooth uninterrupted outer faces, generous curved horns &
+  open under-desk cable arch) positioned OUTSIDE the synths (291 mm felt-to-felt clear width):
+  * Both 290 mm Decksavers (DS-PC-OP1XY) and 288 mm bare synths nest cleanly between the 1 mm felt-lined
+    sculpted cheeks -> positive 4-corner lateral retention against cable plug/unplug forces with ZERO scratching!
+  * Left Cheek: full sculpted curved cradle along both tiers (zero ports on left; OP-XY front-left pitchbend
+    stays 100% open and 6.5 mm clear of the left cheek!).
+  * Right Cheek: matching sculpted front & rear cradle horns with a deep swooping I/O bay (w = -4.5 mm,
+    u = 13..95 mm) keeping the protruding front-right POWER switch, USB-C, and all 3.5 mm jacks 100% unobstructed!
+- 5 sleek tucked crossbars (307 mm, rotated 45 deg diagonally in ~230 x 230 mm on Bambu Lab P1S!) joined
+  into 7.5 mm blind CA-glue mortises (leaving 4.5 mm smooth unbroken outer cheek walls):
+  * Front bars have pitchbend-open retaining lips (starting at X = -60 mm -> 84 mm open left front).
+  * Open underside center lets the OP-1 Field rear passive bass radiator breathe freely.
+  * Floating rear leg stretcher bar locks the portal frame laterally without touching the desk.
+- 317 x 248 mm wide outer footprint -> synths NEVER overhang the base (infinite lateral tipping safety!),
+  100% ZERO overhangs > 45 deg across all 7 printable parts (ZERO supports!).
 """
 
 from __future__ import annotations
@@ -41,72 +41,65 @@ class StandParams:
     decksaver_depth: float = 105.0
     decksaver_total_h: float = 34.0
 
-    # --- Felt & clearance (mm) ---
+    # --- Felt & clearances (mm) ---
     felt_thk: float = 1.0
     tray_clear_depth: float = 107.0  # Between front & rear felt faces (105 mm Decksaver + 2 mm margin)
-    tray_clear_width: float = 291.0  # Between left & right felt faces (290 mm Decksaver + 1 mm margin)
-    front_lip_h_above_felt: float = 7.5
-    rear_stop_h_above_felt: float = 6.5
-    left_side_stop_h_above_felt: float = 6.5  # Full rear-left corner stop (zero ports on left)
-    right_side_stop_h_above_felt: float = 5.5  # Rear-right corner stop at u=97..108 (8.5-10.4 mm behind real Audio OUT!)
+    tray_clear_width: float = 291.0  # Between left & right cheek felt faces (290 mm Decksaver + 1 mm margin)
+    front_lip_h_above_felt: float = 6.5
+    rear_stop_h_above_felt: float = 6.0
     lip_wall_thk: float = 4.5
-    side_stop_wall_thk: float = 5.0
 
     # --- Pitchbend exclusion (OP-XY front-left edge) ---
     # Synth spans X in [-144, +144]. Front lip starts at X = -60 mm (84 mm open from left edge).
     front_lip_x_start: float = -60.0
 
-    # --- Frame overall dimensions (sized for Bambu Lab P1S 256x256x256 mm) ---
-    frame_outer_width: float = 244.0  # Cheeks at [-122, -111] and [+111, +122]
-    cheek_thk: float = 11.0
+    # --- Sculpted outer cheeks (sized for Bambu Lab P1S 256x256x256 mm) ---
+    cheek_thk: float = 12.0
     base_y_front: float = 0.0
-    base_y_rear: float = 249.0  # Fits 250 mm usable P1S bed; huge rearward stability even ultra-light
-    base_beam_h: float = 10.0
-    base_beam_depth: float = 15.0
+    base_y_rear: float = 248.0  # Fits 250 mm usable P1S bed; wide 317 x 248 mm stance!
 
     # --- Tier 1 (Lower, 15 deg) datum (synth bottom-front corner ON 1 mm felt) ---
     t1_angle_deg: float = 15.0
     t1_y0: float = 10.0
-    t1_z0: float = 18.0
+    t1_z0: float = 20.5
 
     # --- Tier 2 (Upper, 30 deg) datum (synth bottom-front corner ON 1 mm felt) ---
     t2_angle_deg: float = 30.0
     t2_y0: float = 123.0  # Keeps 113 mm spacing -> pure vertical Decksaver lift clearance!
-    t2_z0: float = 81.0
+    t2_z0: float = 83.5
 
-    # --- Lightweight L-section beams & CA-glue joints ---
-    bar_depth: float = 14.0
-    bar_thk: float = 9.5  # Thickness below PLA shelf (w in [-10.5, -1])
-    tenon_depth: float = 6.7  # Inserts into 7.0 mm deep blind mortise (4.0 mm solid outer wall!)
-    mortise_depth: float = 7.0
+    # --- Sleek tall-section crossbars (2x stiffer!) & blind CA-glue mortise joints ---
+    bar_depth: float = 11.5
+    bar_thk: float = 12.5  # Deep vertical beam (w in [-13.5, -1]) -> >2x bending stiffness for same mass!
+    stretcher_y_center: float = 221.0
+    stretcher_z_center: float = 22.0  # Floating mid-century rear-leg stretcher (open desk clearance!)
+    stretcher_depth: float = 12.0
+    stretcher_h: float = 10.5
+    tenon_depth: float = 7.2  # Inserts into 7.5 mm deep blind mortise (4.5 mm solid smooth outer cheek wall!)
+    mortise_depth: float = 7.5
     tenon_margin: float = 2.0
     ca_clearance: float = 0.15  # Per-side clearance ideal for gel/medium CA glue on Bambu P1S
 
-    # --- Underside anti-slip silicone foot recesses ---
-    foot_pad_len: float = 15.0
-    foot_pad_w: float = 8.5
+    # --- Underside anti-slip silicone foot recesses (4 wide corner pads -> rock-solid on any desk!) ---
+    foot_pad_len: float = 18.0
     foot_pad_depth: float = 1.0
 
     @property
-    def inner_span(self) -> float:
-        return self.frame_outer_width - 2.0 * self.cheek_thk  # 222.0 mm
-
-    @property
     def x_inner(self) -> float:
-        return self.inner_span / 2.0  # 111.0 mm
-
-    @property
-    def x_outer(self) -> float:
-        return self.frame_outer_width / 2.0  # 122.0 mm
-
-    @property
-    def side_stop_x_inner_pla(self) -> float:
-        # Clear felt-to-felt width = 291 mm -> felt face at +/-145.5 -> PLA face at +/-146.5 mm
+        # Clear felt-to-felt width = 291 mm -> felt inner face at +/-145.5 -> PLA inner cheek face at +/-146.5 mm
         return self.tray_clear_width / 2.0 + self.felt_thk  # 146.5 mm
 
     @property
-    def side_stop_x_outer(self) -> float:
-        return self.side_stop_x_inner_pla + self.side_stop_wall_thk  # 151.5 mm (total rear bar = 303 mm!)
+    def inner_span(self) -> float:
+        return 2.0 * self.x_inner  # 293.0 mm
+
+    @property
+    def x_outer(self) -> float:
+        return self.x_inner + self.cheek_thk  # 158.5 mm (outer width = 317.0 mm!)
+
+    @property
+    def frame_outer_width(self) -> float:
+        return 2.0 * self.x_outer  # 317.0 mm
 
 
 def tier_to_world(y0: float, z0: float, angle_deg: float, u: float, w: float) -> tuple[float, float]:
@@ -124,34 +117,17 @@ def tier_plane_yz(y0: float, z0: float, angle_deg: float) -> bd.Plane:
     )
 
 
-def build_cheek_profile_pts(
-    p: StandParams,
-    include_front_lips: bool,
-    for_fea_fusion: bool = False,
-) -> list[tuple[float, float]]:
-    """Build closed YZ outline of Left or Right cheek.
+def build_cheek_profile_with_radii(p: StandParams, side: str) -> list[tuple[tuple[float, float], float]]:
+    """Return ordered list of ((y, z), fillet_radius) for the sculpted floating-arch cheek.
 
-    Includes open U-saddle notches at the rear of BOTH tiers (u in [94, 112.5], w = -10.5) so the
-    303 mm Rear Cradle Bars (with integral left/right lateral stops!) drop straight down into
-    solid mechanical bearing seats on both cheeks!
-    When ``for_fea_fusion=True``, the saddle walls inset by 0.4 mm into the bar volume so the
-    monolithic OCCT boolean union has zero coplanar kissing faces for clean Gmsh tetrahedral meshing.
+    Modeled directly after boutique curved walnut synth stands:
+    - Slender swept rear leg with concave mid-century back spine (cuts dead mass while keeping 248 mm stance!).
+    - High airy floating under-bridge arch for desk lightness & hidden cable routing.
+    - Silky-smooth rounded cradle horns wrapping both ends of both OP-1F and OP-XY (and Decksavers!).
+    - Right cheek features a deep swooping I/O bay (w = -4.5 mm across u = 13..95 mm) keeping POWER,
+      USB-C, and all 3.5 mm jacks 100% open.
     """
-    f = p.felt_thk
-    u_tray_end = p.tray_clear_depth + f  # 108.0 mm (rear felt inner PLA face)
-    u_rear_bar_start = u_tray_end - p.bar_depth  # 94.0 mm
-    u_rear_outer = u_tray_end + p.lip_wall_thk  # 112.5 mm
-    u_front_inner = -f  # -1.0 mm
-    u_front_outer = u_front_inner - p.lip_wall_thk  # -5.5 mm
-
-    w_shelf = -f  # -1.0 mm
-    w_saddle = -p.bar_thk - f  # -10.5 mm (seat for rear cradle bar!)
-    w_front_top = p.front_lip_h_above_felt  # +7.5 mm
-
-    # For monolithic FEA fusion, overlap cheek saddle 0.4 mm into the rear bar to prevent coplanar slivers
-    s_u0 = u_rear_bar_start + (0.4 if for_fea_fusion else 0.0)
-    s_u1 = u_rear_outer - (0.4 if for_fea_fusion else 0.0)
-    s_w = w_saddle + (0.4 if for_fea_fusion else 0.0)
+    is_right = side == "right"
 
     def t1(u: float, w: float) -> tuple[float, float]:
         return tier_to_world(p.t1_y0, p.t1_z0, p.t1_angle_deg, u, w)
@@ -159,64 +135,61 @@ def build_cheek_profile_pts(
     def t2(u: float, w: float) -> tuple[float, float]:
         return tier_to_world(p.t2_y0, p.t2_z0, p.t2_angle_deg, u, w)
 
-    pts: list[tuple[float, float]] = [
-        (p.base_y_front, 0.0),
-        (p.base_y_rear, 0.0),
-        (p.base_y_rear, 14.0),
-        # Rear spine up to Tier 2 saddle back retaining lip (captures rear bar against sliding back!)
-        t2(u_rear_outer + 3.0, w_saddle),
-        t2(u_rear_outer + 3.0, w_saddle + 4.0),
-        t2(s_u1, w_saddle + 4.0),
-        t2(s_u1, s_w),
-        t2(s_u0, s_w),
-        t2(s_u0, w_shelf),
+    # Shared graceful floating-arch bottom + slender concave-swept rear leg
+    pts: list[tuple[tuple[float, float], float]] = [
+        ((p.base_y_front, 0.0), 0.0),       # Front foot front edge (crisp on desk)
+        ((42.0, 0.0), 8.0),                 # Smooth upward arch transition from front foot
+        ((64.0, 12.0), 16.0),               # Gentle arch under Tier 1 mid
+        ((114.0, 16.0), 16.0),              # Solid rib below lower_rear mortise (Z~33..42)
+        ((162.0, 64.0), 22.0),              # High sculptural floating arch apex under Tier 2!
+        ((194.0, 50.0), 14.0),              # Graceful curve down into slender rear leg
+        ((204.0, 0.0), 8.0),                # Rear foot front edge
+        ((p.base_y_rear, 0.0), 0.0),        # Rear foot heel (full 248 mm anti-tipping stance!)
+        ((p.base_y_rear, 10.0), 8.0),       # Rear heel curve
+        ((226.0, 50.0), 26.0),              # Sculpted concave mid-century rear waist (~30 mm slender leg!)
+        ((226.0, 102.0), 22.0),             # Smooth sweep up to Tier 2 rear mortise
+        (t2(115.0, -12.5), 8.0),            # Behind upper_rear mortise
+        (t2(113.5, 11.5), 4.0),             # Tier 2 rear sculpted cradle horn (outer top)
     ]
 
-    # Tier 2 shelf down to front edge
-    if include_front_lips:
+    if not is_right:
+        # LEFT CHEEK: unbroken walnut-style scalloped cradle walls along both tiers
         pts.extend(
             [
-                t2(u_front_inner, w_shelf),
-                t2(u_front_inner, w_front_top),
-                t2(u_front_outer, w_front_top),
-                t2(u_front_outer, w_saddle),
+                (t2(103.5, 11.5), 4.0),     # Tier 2 rear horn inner crest
+                (t2(93.0, 7.5), 6.0),       # Smooth drop to Tier 2 side cradle rim
+                (t2(12.0, 7.5), 6.0),       # Tier 2 side rim -> front horn rise
+                (t2(2.5, 10.0), 3.6),       # Tier 2 front horn inner crest
+                (t2(-5.5, 9.0), 3.8),       # Tier 2 front horn outer crest
+                (t2(-5.5, -13.5), 5.5),     # Under Tier 2 front bar -> scalloped waist
+                (t1(113.0, 11.5), 4.0),     # Tier 1 rear sculpted cradle horn (outer top)
+                (t1(103.5, 11.5), 4.0),     # Tier 1 rear horn inner crest
+                (t1(93.0, 7.5), 6.0),       # Smooth drop to Tier 1 side cradle rim
+                (t1(12.0, 7.5), 6.0),       # Tier 1 side rim -> front horn rise
+                (t1(2.5, 10.0), 3.6),       # Tier 1 front horn inner crest
+                (t1(-5.5, 9.0), 3.8),       # Tier 1 front horn outer crest
+                ((p.base_y_front, 11.0), 4.5),  # Sleek sculpted prow
             ]
         )
     else:
+        # RIGHT CHEEK: matching sculpted front & rear cradle horns + deep swooping I/O port bay (w = -4.5 mm)
         pts.extend(
             [
-                t2(u_front_inner, w_shelf),
-                t2(u_front_outer + 2.0, w_shelf - 2.0),
-                t2(u_front_outer + 2.0, w_saddle),
-            ]
-        )
-
-    # Transition down to Tier 1 rear saddle seat (u in [94, 112.5], w = -10.5)
-    pts.extend(
-        [
-            t1(u_rear_outer + 2.5, w_saddle + 4.0),
-            t1(s_u1, w_saddle + 4.0),
-            t1(s_u1, s_w),
-            t1(s_u0, s_w),
-            t1(s_u0, w_shelf),
-        ]
-    )
-
-    # Tier 1 shelf down to sleek front wedge nose (zero toe notch!)
-    if include_front_lips:
-        pts.extend(
-            [
-                t1(u_front_inner, w_shelf),
-                t1(u_front_inner, w_front_top),
-                t1(u_front_outer, w_front_top),
-                (p.base_y_front, 8.0),
-            ]
-        )
-    else:
-        pts.extend(
-            [
-                t1(u_front_inner, w_shelf),
-                (p.base_y_front, 8.0),
+                (t2(103.5, 11.5), 4.0),     # Tier 2 rear horn (8.5-10.4 mm behind real Audio OUT!)
+                (t2(97.0, 10.5), 2.5),      # Rear horn front edge
+                (t2(94.0, -4.5), 4.5),      # Swoop smoothly BELOW all 3.5 mm jacks & USB-C!
+                (t2(13.5, -4.5), 4.5),      # Deep open bay under protruding POWER switch (u=16.5..26.5)
+                (t2(9.5, 7.0), 2.5),        # Front sculpted horn (7.0 mm IN FRONT of POWER switch!)
+                (t2(-5.5, 8.0), 3.8),       # Tier 2 front horn outer crest
+                (t2(-5.5, -13.5), 5.5),     # Under Tier 2 front bar -> scalloped waist
+                (t1(113.0, 11.5), 4.0),     # Tier 1 rear sculpted cradle horn
+                (t1(103.5, 11.5), 4.0),     # Tier 1 rear horn inner crest
+                (t1(97.0, 10.5), 2.5),      # Rear horn front edge
+                (t1(94.0, -4.5), 4.5),      # Swoop smoothly BELOW all 3.5 mm jacks & USB-C!
+                (t1(13.5, -4.5), 4.5),      # Deep open bay under protruding POWER switch
+                (t1(9.5, 7.0), 2.5),        # Front sculpted horn
+                (t1(-5.5, 8.0), 3.8),       # Tier 1 front horn outer crest
+                ((p.base_y_front, 11.0), 4.5),  # Sleek sculpted prow
             ]
         )
 
@@ -226,18 +199,23 @@ def build_cheek_profile_pts(
 def _bar_specs(p: StandParams) -> dict[str, dict]:
     f = p.felt_thk
     u_tray_end = p.tray_clear_depth + f  # 108.0
-    u_rear_start = u_tray_end - p.bar_depth  # 94.0
+    u_rear_start = u_tray_end - p.bar_depth  # 96.5
     u_rear_outer = u_tray_end + p.lip_wall_thk  # 112.5
-    w_bot = -p.bar_thk - f  # -10.5
+    w_bot = -p.bar_thk - f  # -13.5
     w_top = -f  # -1.0
 
-    # Front bar tenon (blind mortise into cheeks; bottom flush with w_bot for flat printing)
-    tenon_u_front = (p.tenon_margin, p.bar_depth - p.tenon_margin)  # (2.0, 12.0) -> 10 mm wide
-    tenon_w = (w_bot, w_top - p.tenon_margin)  # (-10.5, -3.0) -> 7.5 mm tall
+    # Blind CA mortise tenons (bottom flush with w_bot for flat support-free printing!)
+    tenon_u_front = (1.5, p.bar_depth - 1.5)  # (1.5, 10.0) -> 8.5 mm wide (strictly inside front horn!)
+    tenon_u_rear = (u_rear_start + 1.5, u_tray_end - 1.0)  # (98.0, 107.0) -> 9.0 mm wide (inside rear horn!)
+    tenon_w = (w_bot, w_top - 3.0)  # (-13.5, -4.0) -> 9.5 mm tall (strictly below -4.5 mm scoop? Wait: inside horns!)
+
+    sy0 = p.stretcher_y_center - p.stretcher_depth / 2.0
+    sy1 = p.stretcher_y_center + p.stretcher_depth / 2.0
+    sz0 = p.stretcher_z_center - p.stretcher_h / 2.0
+    sz1 = p.stretcher_z_center + p.stretcher_h / 2.0
 
     return {
         "lower_front": {
-            "kind": "mortise",
             "plane": tier_plane_yz(p.t1_y0, p.t1_z0, p.t1_angle_deg),
             "u_range": (-f, p.bar_depth),
             "w_range": (w_bot, w_top),
@@ -246,18 +224,20 @@ def _bar_specs(p: StandParams) -> dict[str, dict]:
             "lip_u": (-f - p.lip_wall_thk, -f),
             "lip_w": (w_bot, p.front_lip_h_above_felt),
             "lip_x": (p.front_lip_x_start, p.x_inner),
+            "print_rot_z_deg": 45.0,
         },
         "lower_rear": {
-            "kind": "saddle_cradle",  # 303 mm full-width rear bar with Left & Right lateral stops!
             "plane": tier_plane_yz(p.t1_y0, p.t1_z0, p.t1_angle_deg),
             "u_range": (u_rear_start, u_tray_end),
             "w_range": (w_bot, w_top),
+            "tenon_u": tenon_u_rear,
+            "tenon_w": tenon_w,
             "lip_u": (u_tray_end, u_rear_outer),
             "lip_w": (w_bot, p.rear_stop_h_above_felt),
-            "print_rot_z_deg": 45.0,  # Prints diagonally on Bambu Lab P1S 256x256 bed in ~227x227 mm!
+            "lip_x": (-p.x_inner, p.x_inner),
+            "print_rot_z_deg": 45.0,
         },
         "upper_front": {
-            "kind": "mortise",
             "plane": tier_plane_yz(p.t2_y0, p.t2_z0, p.t2_angle_deg),
             "u_range": (-f, p.bar_depth),
             "w_range": (w_bot, w_top),
@@ -266,27 +246,29 @@ def _bar_specs(p: StandParams) -> dict[str, dict]:
             "lip_u": (-f - p.lip_wall_thk, -f),
             "lip_w": (w_bot, p.front_lip_h_above_felt),
             "lip_x": (p.front_lip_x_start, p.x_inner),
+            "print_rot_z_deg": 45.0,
         },
         "upper_rear": {
-            "kind": "saddle_cradle",  # 303 mm full-width rear bar with Left & Right lateral stops!
             "plane": tier_plane_yz(p.t2_y0, p.t2_z0, p.t2_angle_deg),
             "u_range": (u_rear_start, u_tray_end),
             "w_range": (w_bot, w_top),
+            "tenon_u": tenon_u_rear,
+            "tenon_w": tenon_w,
             "lip_u": (u_tray_end, u_rear_outer),
             "lip_w": (w_bot, p.rear_stop_h_above_felt),
+            "lip_x": (-p.x_inner, p.x_inner),
             "print_rot_z_deg": 45.0,
         },
         "base_rear": {
-            "kind": "mortise",
             "plane": bd.Plane.XY,
-            "u_range": (p.base_y_rear - p.base_beam_depth, p.base_y_rear),
-            "w_range": (0.0, p.base_beam_h),
-            "tenon_u": (p.base_y_rear - p.base_beam_depth + 2.5, p.base_y_rear - 2.5),  # 10 mm wide
-            "tenon_w": (2.5, p.base_beam_h),  # 7.5 mm tall, flush with top Z=10 -> prints upside-down!
+            "u_range": (sy0, sy1),
+            "w_range": (sz0, sz1),
+            "tenon_u": (sy0 + 2.0, sy1 - 2.0),  # 8.0 mm wide
+            "tenon_w": (sz0, sz1 - 2.0),  # 8.5 mm tall, flush with bottom sz0 for flat 0-overhang printing!
             "lip_u": None,
             "lip_w": None,
             "lip_x": None,
-            "print_flip_180": True,
+            "print_rot_z_deg": 45.0,
         },
     }
 
@@ -316,7 +298,6 @@ def _make_uw_prism_along_x(
     x_range: tuple[float, float],
     uw_pts: list[tuple[float, float]],
 ) -> bd.Part:
-    """Extrude a 2D (u, w) polygon along local X of ``plane`` — 100% planar, watertight & overhang-free."""
     uw_plane = bd.Plane(
         origin=plane.from_local_coords((x_range[0], 0.0, 0.0)),
         x_dir=plane.y_dir,
@@ -332,114 +313,62 @@ def _make_uw_prism_along_x(
 
 
 def build_crossbar(p: StandParams, name: str, spec: dict, include_clearance: bool = True) -> bd.Part:
-    """Build either a mortise crossbar or a 303 mm saddle-cradle rear bar with left/right lateral stops."""
+    """Build sleek 307 mm tucked crossbar with blind CA tenons & 45 deg top bevels (0 overhangs, prints at 45 deg)."""
     plane = spec["plane"]
     clr = p.ca_clearance if include_clearance else 0.0
+    x_in = p.x_inner  # 146.5 mm
+    tenon_x_reach = x_in + p.tenon_depth  # 153.7 mm
 
-    if spec["kind"] == "saddle_cradle":
-        # Full-width 303 mm rear cradle bar resting cleanly inside the cheek saddle notches!
-        # Built from clean 2D planar extrusions (with 45 deg top lead-in bevels) -> 100% watertight
-        # manifold mesh, ZERO curved-fillet seam defects, and ZERO overhangs > 45 deg!
-        x_lim = p.side_stop_x_outer  # 151.5 mm
-        x_stop_in = p.side_stop_x_inner_pla  # 146.5 mm (145.5 mm felt face!)
-        u0, u1 = spec["u_range"]  # (94.0, 108.0)
-        lu0, lu1 = spec["lip_u"]  # (108.0, 112.5)
-        w_bot, w_top = spec["w_range"]  # (-10.5, -1.0)
-        w_rear_h = spec["lip_w"][1]  # 6.5
-        w_left_h = p.left_side_stop_h_above_felt  # 6.5
-        w_right_h = p.right_side_stop_h_above_felt  # 3.5
-
-        u_fit_0 = u0 + clr
-        lu_fit_1 = lu1 - clr
-        bev = 1.0  # Clean 45 deg top bevel (guides Decksaver/synth smoothly onto felt!)
-
-        # 1. Main L-section beam + beveled rear stop lip spanning full width [-151.5, +151.5]
-        l_profile = [
-            (u_fit_0, w_bot),
-            (lu_fit_1, w_bot),
-            (lu_fit_1, w_rear_h - bev),
-            (lu_fit_1 - bev, w_rear_h),
-            (lu0 + bev, w_rear_h),
-            (lu0, w_rear_h - bev),
-            (lu0, w_top),
-            (u_fit_0, w_top),
-        ]
-        part = _make_uw_prism_along_x(plane, (-x_lim, x_lim), l_profile)
-
-        # 2. Integral LEFT SIDE STOP (rear-left corner, 6.5 mm above felt -> blocks USB/audio plug-in force!)
-        # Embedded 1 mm into beam bottom and 1.5 mm into rear lip (past bevel) -> zero knife-edge or coplanar seams!
-        u_embed = lu0 + bev + 0.5
-        left_profile = [
-            (u_fit_0, w_top - 1.0),
-            (u_embed, w_top - 1.0),
-            (u_embed, w_left_h),
-            (u_fit_0 + 1.5, w_left_h),
-            (u_fit_0, w_left_h - 1.5),
-        ]
-        part = part + _make_uw_prism_along_x(plane, (-x_lim, -x_stop_in), left_profile)
-
-        # 3. Integral RIGHT SIDE STOP (5.5 mm tall rear-right corner at u in [97, 108] mm ->
-        # holds both synth chassis & Decksaver skirt while staying 8.5-10.4 mm behind the real Audio OUT jack
-        # and keeping the front-right protruding POWER switch 100% open!)
-        right_profile = [
-            (97.0, w_top - 1.0),
-            (u_embed, w_top - 1.0),
-            (u_embed, w_right_h),
-            (97.0 + 1.4, w_right_h),
-            (97.0, w_right_h - 1.4),
-        ]
-        part = part + _make_uw_prism_along_x(plane, (x_stop_in, x_lim), right_profile)
-
-        # 4. Self-centering alignment tabs sitting snugly against the INNER faces of both cheeks (X = +/-111 mm)
-        # Included on printable parts; omitted on monolithic FEA union to avoid coplanar face touching cheek!
-        if include_clearance:
-            tab_x_lim = p.x_inner - clr  # 110.85 mm
-            tab_l = _make_box_in_plane(plane, (-tab_x_lim, -tab_x_lim + 5.5), (u_fit_0 - 3.0, u_fit_0 + 1.0), (w_bot, w_top))
-            tab_r = _make_box_in_plane(plane, (tab_x_lim - 5.5, tab_x_lim), (u_fit_0 - 3.0, u_fit_0 + 1.0), (w_bot, w_top))
-            part = part + tab_l + tab_r
-
-        return part
-
-    # Standard blind-mortise crossbar (lower_front, upper_front, base_rear)
-    x_in = p.x_inner
-    tenon_x_reach = x_in + p.tenon_depth  # 117.7 mm
-
-    # For monolithic FEA fusion, overlap beam ends 0.5 mm into cheeks so there are zero coplanar faces at X=+/-x_in
+    # For monolithic FEA fusion, overlap beam ends 0.5 mm into cheeks so OCCT union has zero coplanar slivers
     x_span = x_in if include_clearance else x_in + 0.5
-    part = _make_box_in_plane(plane, (-x_span, x_span), spec["u_range"], spec["w_range"])
-    if spec["lip_u"] is not None:
-        lx0, lx1 = spec["lip_x"]
-        lx1_use = lx1 if include_clearance else lx1 + 0.5
-        lu0, lu1 = spec["lip_u"]
-        lw0, lw1 = spec["lip_w"]
+    u0, u1 = spec["u_range"]
+    w0, w1 = spec["w_range"]
+
+    if name == "base_rear":
         bev = 1.2
-        lip_profile = [
-            (lu0, lw0),
-            (lu1, lw0),
-            (lu1, lw1 - bev),
-            (lu1 - bev, lw1),
-            (lu0 + bev, lw1),
-            (lu0, lw1 - bev),
+        prof = [
+            (u0, w0),
+            (u1, w0),
+            (u1, w1 - bev),
+            (u1 - bev, w1),
+            (u0 + bev, w1),
+            (u0, w1 - bev),
         ]
-        part = part + _make_uw_prism_along_x(plane, (lx0, lx1_use), lip_profile)
+        part = _make_uw_prism_along_x(plane, (-x_span, x_span), prof)
+    else:
+        part = _make_box_in_plane(plane, (-x_span, x_span), (u0, u1), (w0, w1))
+        if spec["lip_u"] is not None:
+            lx0, lx1 = spec["lip_x"]
+            lx0_use = lx0 if (include_clearance or lx0 > -x_in + 1.0) else lx0 - 0.5
+            lx1_use = lx1 if include_clearance else lx1 + 0.5
+            lu0, lu1 = spec["lip_u"]
+            lw0, lw1 = spec["lip_w"]
+            bev = 1.1
+            lip_profile = [
+                (lu0, lw0),
+                (lu1, lw0),
+                (lu1, lw1 - bev),
+                (lu1 - bev, lw1),
+                (lu0 + bev, lw1),
+                (lu0, lw1 - bev),
+            ]
+            part = part + _make_uw_prism_along_x(plane, (lx0_use, lx1_use), lip_profile)
 
     tu0, tu1 = spec["tenon_u"]
     tw0, tw1 = spec["tenon_w"]
     tenon_u_fit = (tu0 + clr, tu1 - clr)
-    tenon_w_fit = (tw0 + clr, tw1) if spec.get("print_flip_180") else (tw0, tw1 - clr)
+    tenon_w_fit = (tw0, tw1 - clr)  # Bottom flush with bed (tw0) -> 0 overhangs!
 
-    t_left = _make_box_in_plane(plane, (-tenon_x_reach, -x_in + 1.0), tenon_u_fit, tenon_w_fit)
-    t_right = _make_box_in_plane(plane, (x_in - 1.0, tenon_x_reach), tenon_u_fit, tenon_w_fit)
+    t_left = _make_box_in_plane(plane, (-tenon_x_reach, -x_in + 1.5), tenon_u_fit, tenon_w_fit)
+    t_right = _make_box_in_plane(plane, (x_in - 1.5, tenon_x_reach), tenon_u_fit, tenon_w_fit)
     part = part + t_left + t_right
 
-    # Non-bed 0.6 mm tenon tip chamfers (printable parts only; 0 overhangs on bed!)
     if include_clearance:
-        bed_w = tw1 if spec.get("print_flip_180") else tw0
         try:
             end_edges = part.edges().filter_by(
                 lambda e: (
                     abs(abs(e.center().X) - tenon_x_reach) < 0.2
-                    and abs(plane.to_local_coords(e.center()).Z - bed_w) > 0.3
+                    and abs(plane.to_local_coords(e.center()).Z - tw0) > 0.3
                 )
             )
             if len(end_edges) > 0:
@@ -447,69 +376,45 @@ def build_crossbar(p: StandParams, name: str, spec: dict, include_clearance: boo
         except Exception:
             pass
 
-    if name == "base_rear":
-        y_mid = 0.5 * (spec["u_range"][0] + spec["u_range"][1])
-        for fx in (-55.0, 55.0):
-            pocket = _make_box_in_plane(
-                bd.Plane.XY,
-                (fx - p.foot_pad_len / 2.0, fx + p.foot_pad_len / 2.0),
-                (y_mid - p.foot_pad_w / 2.0, y_mid + p.foot_pad_w / 2.0),
-                (-0.1, p.foot_pad_depth),
-            )
-            part = part - pocket
-
     return part
 
 
 def build_cheek(p: StandParams, side: str, bar_specs: dict[str, dict], cut_mortises: bool = True) -> bd.Part:
-    """Build lightweight 11 mm dual-truss Left or Right cheek with blind CA mortises & rear saddle seats."""
+    """Build sculpted floating-arch 12 mm cheek with TRUE smooth organic curves & blind CA mortises."""
     is_right = side == "right"
-    pts = build_cheek_profile_pts(p, include_front_lips=is_right, for_fea_fusion=not cut_mortises)
+    pts_r = build_cheek_profile_with_radii(p, side)
+    raw_pts = [pt for pt, _ in pts_r]
     x_start = p.x_inner if is_right else -p.x_outer
 
+    # Build 2D sketch on Plane.XY so sketch (X, Y) maps 1-to-1 to world (Y, Z) for reliable per-vertex filleting!
     with bd.BuildPart() as bp:
-        with bd.BuildSketch(bd.Plane.YZ.offset(x_start)):
+        with bd.BuildSketch(bd.Plane.XY) as sk:
             with bd.BuildLine():
-                bd.Polyline(*pts, close=True)
+                bd.Polyline(*raw_pts, close=True)
             bd.make_face()
+            applied = 0
+            for (py, pz), rad in pts_r:
+                if rad <= 0.1:
+                    continue
+                matches = [v for v in sk.vertices() if math.hypot(v.X - py, v.Y - pz) < 0.3]
+                if not matches:
+                    continue
+                for scale in (1.0, 0.75, 0.5, 0.3):
+                    try:
+                        bd.fillet(matches, radius=rad * scale)
+                        applied += 1
+                        break
+                    except Exception:
+                        continue
+            assert applied >= 12, f"Expected sculpted cheek fillets, only applied {applied}"
         bd.extrude(amount=p.cheek_thk)
 
-        # Truss Window 1 (Large rear architectural truss under Tier 2 — keeps >= 14 mm ribs!)
-        rear_win = [
-            (126.0, 12.0),
-            (218.0, 12.0),
-            (218.0, 108.0),
-            (126.0, 55.0),
-        ]
-        with bd.BuildSketch(bd.Plane.YZ.offset(x_start - 1.0)) as sk1:
-            with bd.BuildLine():
-                bd.Polyline(*rear_win, close=True)
-            bd.make_face()
-            bd.fillet(sk1.vertices(), radius=6.5)
-        bd.extrude(amount=p.cheek_thk + 2.0, mode=bd.Mode.SUBTRACT)
+    # Map local (X=Y_world, Y=Z_world, Z=0..cheek_thk) -> world (X=x_start..x_start+cheek_thk, Y=Y_world, Z=Z_world)
+    cheek = bp.part.rotate(bd.Axis.X, 90).rotate(bd.Axis.Z, 90).translate((x_start, 0.0, 0.0))
 
-        # Truss Window 2 (Front-mid weight-saving & cable-routing slot under Tier 1!)
-        # Strictly clear of lower_front mortise (Y~15..24) and lower_rear saddle (Y~103..122)!
-        front_win = [
-            (38.0, 9.0),
-            (92.0, 9.0),
-            (92.0, 26.0),
-            (38.0, 14.5),
-        ]
-        with bd.BuildSketch(bd.Plane.YZ.offset(x_start - 1.0)) as sk2:
-            with bd.BuildLine():
-                bd.Polyline(*front_win, close=True)
-            bd.make_face()
-            bd.fillet(sk2.vertices(), radius=2.0)
-        bd.extrude(amount=p.cheek_thk + 2.0, mode=bd.Mode.SUBTRACT)
-
-    cheek = bp.part
-
-    # Cut 3 blind mortise sockets (lower_front, upper_front, base_rear; rear bars use top U-saddles!)
+    # Cut 5 blind CA mortise sockets on inner face (4.5 mm unbroken smooth outer cheek face!)
     if cut_mortises:
         for spec in bar_specs.values():
-            if spec["kind"] != "mortise":
-                continue
             plane = spec["plane"]
             tu0, tu1 = spec["tenon_u"]
             tw0, tw1 = spec["tenon_w"]
@@ -518,13 +423,11 @@ def build_cheek(p: StandParams, side: str, bar_specs: dict[str, dict], cut_morti
                 if is_right
                 else (-p.x_inner - p.mortise_depth, -p.x_inner + 0.5)
             )
-            tw_lo = tw0 if spec.get("print_flip_180") else tw0 - 0.1
-            tw_hi = tw1 + 0.1 if spec.get("print_flip_180") else tw1
-            cheek = cheek - _make_box_in_plane(plane, mx_range, (tu0, tu1), (tw_lo, tw_hi))
+            cheek = cheek - _make_box_in_plane(plane, mx_range, (tu0, tu1), (tw0 - 0.1, tw1))
 
-    # Overhang-free underside silicone pad recesses (3 per cheek; 2.5 mm solid outer skirt)
+    # Overhang-free underside silicone pad recesses (2 wide corner pads per cheek; open to inner face!)
     x_pad_0, x_pad_1 = (p.x_inner - 0.5, p.x_outer - 2.5) if is_right else (-p.x_outer + 2.5, -p.x_inner + 0.5)
-    for fy in (22.0, 122.0, 232.0):
+    for fy in (21.0, 226.0):
         cheek = cheek - _make_box_in_plane(
             bd.Plane.XY,
             (x_pad_0, x_pad_1),
@@ -536,20 +439,18 @@ def build_cheek(p: StandParams, side: str, bar_specs: dict[str, dict], cut_morti
 
 
 def orient_cheek_for_print(cheek: bd.Part, side: str) -> bd.Part:
-    """Orient cheek FLAT on Z=0 with smooth outer face on bed and blind CA mortises facing +Z."""
+    """Orient cheek FLAT on Z=0 with smooth outer face on bed and all 5 blind CA mortises facing +Z."""
     part = cheek.rotate(bd.Axis.Y, -90 if side == "left" else 90)
     bb = part.bounding_box()
     return part.translate((-bb.min.X, -bb.min.Y, -bb.min.Z))
 
 
 def orient_bar_for_print(bar: bd.Part, spec: dict) -> bd.Part:
-    """Orient crossbar FLAT on Z=0 (and rotated 45 deg for 304 mm rear cradle bars so they fit P1S!)."""
+    """Orient crossbar FLAT on Z=0 and rotated 45 deg diagonally so 307 mm fits Bambu P1S (~230x230 mm)."""
     plane = spec["plane"]
     z_dir = plane.z_dir
     angle_deg = math.degrees(math.atan2(-z_dir.Y, z_dir.Z))
     part = bar.rotate(bd.Axis.X, -angle_deg)
-    if spec.get("print_flip_180"):
-        part = part.rotate(bd.Axis.X, 180)
     if spec.get("print_rot_z_deg"):
         part = part.rotate(bd.Axis.Z, spec["print_rot_z_deg"])
     bb = part.bounding_box()
@@ -557,7 +458,7 @@ def orient_bar_for_print(bar: bd.Part, spec: dict) -> bd.Part:
 
 
 def build_device_mockups(p: StandParams) -> tuple[bd.Part, bd.Part]:
-    """Build realistic OP-XY (lower) + OP-1 Field (upper) mockups & Decksavers for exact B-Rep collision test."""
+    """Build exact-port OP-XY (lower) + OP-1 Field (upper) mockups & Decksavers for B-Rep collision test."""
     synths_list: list[bd.Part] = []
     decksavers_list: list[bd.Part] = []
 
@@ -582,15 +483,15 @@ def build_device_mockups(p: StandParams) -> tuple[bd.Part, bd.Part]:
                 bd.extrude(amount=p.synth_knob_h - p.synth_body_h)
             unit = unit + kb.part
 
-        # Exact verified Teenage Engineering right-side I/O layout (u_synth=0 at front edge, 102 mm at rear edge):
-        # - Both OP-XY & OP-1F: protruding 10 mm POWER rocker at u_synth = 15..25 mm (center 20.0 mm)
+        # Exact verified Teenage Engineering right-side I/O layout:
+        # 1. Protruding 10 mm POWER rocker (u_synth = 15..25 mm)
         unit = unit + _make_box_in_plane(
             pl,
             (p.synth_width / 2.0 - 0.5, p.synth_width / 2.0 + 5.0),
             (u_shift + 15.0, u_shift + 25.0),
             (3.5, 10.0),
         )
-        # - USB-C plug housing (12 x 6.5 mm, 22 mm long): OP-XY u_synth=36.8 mm, OP-1F u_synth=46.5 mm
+        # 2. USB-C plug housing (12 x 6.5 mm, 22 mm long)
         usb_u = 36.8 if is_xy else 46.5
         unit = unit + _make_box_in_plane(
             pl,
@@ -598,9 +499,7 @@ def build_device_mockups(p: StandParams) -> tuple[bd.Part, bd.Part]:
             (u_shift + usb_u - 6.0, u_shift + usb_u + 6.0),
             (3.5, 10.0),
         )
-        # - 3.5 mm jacks with conservative chunky Ø10 mm plug barrels (r=5.0 mm, 22 mm long):
-        #   OP-XY: Audio In (48.9), MIDI In (59.3), Multi Out (69.7), Audio Out (80.1 -> 21.9 mm from rear)
-        #   OP-1F: Audio In (71.0), Audio Out (82.0 -> 20.0 mm from rear)
+        # 3. 3.5 mm jacks with conservative chunky Ø10 mm plug barrels (r=5.0 mm, 22 mm long)
         jack_us = (48.9, 59.3, 69.7, 80.1) if is_xy else (71.0, 82.0)
         for py in jack_us:
             with bd.BuildPart() as jack:
@@ -611,10 +510,11 @@ def build_device_mockups(p: StandParams) -> tuple[bd.Part, bd.Part]:
                         z_dir=pl.x_dir,
                     )
                 ):
-                    bd.Circle(radius=5.0)  # Conservative chunky Ø10 mm studio plug barrel
+                    bd.Circle(radius=5.0)
                 bd.extrude(amount=22.0)
             unit = unit + jack.part
 
+        # OP-XY front-left pitchbend pad
         if is_xy:
             unit = unit + _make_box_in_plane(
                 pl,
@@ -712,7 +612,7 @@ def export_all(out_dir: Path, p: StandParams | None = None) -> dict:
         return [0.0, round(y, 2), round(z, 2)]
 
     meta = {
-        "version": "V2-lightweight-lateral-stops",
+        "version": "V3-sculpted-floating-arch",
         "params": asdict(p),
         "assembled_step": str(asm_step),
         "assembled_stl": str(asm_stl),
@@ -740,7 +640,7 @@ def export_all(out_dir: Path, p: StandParams | None = None) -> dict:
 if __name__ == "__main__":
     project_dir = Path(__file__).resolve().parent
     meta = export_all(project_dir / "out")
-    print(f"Exported V2 stand assembly: size={meta['assembled_size_mm']} mm, vol={meta['assembled_volume_cm3']} cm^3")
+    print(f"Exported V3 stand assembly: size={meta['assembled_size_mm']} mm, vol={meta['assembled_volume_cm3']} cm^3")
     print(f"Collision check (mm^3): {meta['collision_check_mm3']}")
     for name, info in meta["parts"].items():
         print(f"  {name}: size={info['size_mm']} mm, vol={info['volume_cm3']} cm^3")

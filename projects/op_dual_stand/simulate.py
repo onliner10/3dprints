@@ -58,38 +58,39 @@ def render_engineering_closeups(out_dir: Path, renders_dir: Path) -> Path:
     pl = pv.Plotter(off_screen=True, shape=(2, 2), window_size=(1500, 1050))
     pl.set_background("white")
 
-    # 1. Front-left close-up: OP-XY pitchbend + Left rear lateral stop
+    stand_col = "#6E4427"  # Warm walnut preview (e.g. Bambu PLA Wood / Matte Dark Brown)
+    # 1. Front-left close-up: OP-XY pitchbend open + Left sculpted cradle cheek
     pl.subplot(0, 0)
-    pl.add_mesh(stand, color="#3A7CA5", smooth_shading=True, split_sharp_edges=True)
+    pl.add_mesh(stand, color=stand_col, smooth_shading=True, split_sharp_edges=True)
     pl.add_mesh(synths, color="#2B2D42", smooth_shading=True, split_sharp_edges=True)
     pl.add_axes()
-    pl.add_text("Left: Pitchbend Open (84 mm) + Left Rear Side Stop", font_size=11, color="black")
-    pl.camera_position = [(-255, -110, 125), (-110, 55, 42), (0, 0, 1)]
+    pl.add_text("Left: Sculpted Cradle + Pitchbend 100% Open (84 mm)", font_size=11, color="black")
+    pl.camera_position = [(-275, -105, 130), (-115, 55, 42), (0, 0, 1)]
 
-    # 2. Right-side close-up: All I/O plugs free + Low 3.5 mm Right rear stop behind jacks!
+    # 2. Right-side close-up: Deep sculpted I/O bay (POWER + USB-C + 3.5 mm free!) + Rear/Front horns
     pl.subplot(0, 1)
-    pl.add_mesh(stand, color="#3A7CA5", smooth_shading=True, split_sharp_edges=True)
+    pl.add_mesh(stand, color=stand_col, smooth_shading=True, split_sharp_edges=True)
     pl.add_mesh(synths, color="#2B2D42", smooth_shading=True, split_sharp_edges=True)
     pl.add_axes()
-    pl.add_text("Right: Real TE I/O Free + 5.5 mm Rear Stop (8.5+ mm gap)", font_size=11, color="black")
-    pl.camera_position = [(315, 55, 145), (132, 105, 72), (0, 0, 1)]
+    pl.add_text("Right: Deep I/O Bay (POWER/USB/Jacks Free) + Horns", font_size=11, color="black")
+    pl.camera_position = [(335, 55, 150), (145, 102, 70), (0, 0, 1)]
 
     # 3. Side orthographic view with translucent Decksavers on BOTH tiers
     pl.subplot(1, 0)
-    pl.add_mesh(stand, color="#3A7CA5", smooth_shading=True, split_sharp_edges=True)
+    pl.add_mesh(stand, color=stand_col, smooth_shading=True, split_sharp_edges=True)
     pl.add_mesh(synths, color="#2B2D42", smooth_shading=True, split_sharp_edges=True)
     pl.add_mesh(decksavers, color="#F4A261", opacity=0.38, smooth_shading=True, split_sharp_edges=True)
     pl.add_axes()
-    pl.add_text("Side Profile: Dual Truss + Decksavers Lift Clearance", font_size=11, color="black")
+    pl.add_text("Side Profile: Floating Arch + Decksavers Lift Clearance", font_size=11, color="black")
     pl.view_yz()
     pl.camera.parallel_projection = True
     pl.reset_camera()
 
-    # 4. Print orientation view of Left Cheek showing 3 blind mortises + 2 U-saddles facing UP
+    # 4. Print orientation view of Left Cheek showing 5 blind CA mortises facing UP
     pl.subplot(1, 1)
-    pl.add_mesh(cheek_l, color="#4A90D9", smooth_shading=True, split_sharp_edges=True)
+    pl.add_mesh(cheek_l, color=stand_col, smooth_shading=True, split_sharp_edges=True)
     pl.add_axes()
-    pl.add_text("11 mm Dual-Truss Cheek on P1S Bed (0 Supports)", font_size=11, color="black")
+    pl.add_text("12 mm Sculpted Cheek on P1S Bed (0 Supports!)", font_size=11, color="black")
     pl.camera_position = "iso"
     pl.reset_camera()
 
@@ -160,7 +161,7 @@ def main() -> None:
         "time_s": total_time_s,
         "time_str": f"{total_h}h {total_m}m",
     }
-    print(f"\n>>> TOTAL STAND PRINT (V2): {total_grams:.1f} g PLA (~{total_h}h {total_m}m PrusaSlicer baseline; faster on P1S)")
+    print(f"\n>>> TOTAL STAND PRINT (V3): {total_grams:.1f} g PLA (~{total_h}h {total_m}m PrusaSlicer baseline; faster on P1S)")
 
     # =========================================================================
     # 2. STABILITY, TIPPING, BUTTON-PRESS & SLIDING ANALYSIS
@@ -331,12 +332,12 @@ def main() -> None:
         w = -dy * sa2 + dz * ca2
         return (-146.0 <= x <= 146.0) and (0.0 <= u <= 108.0) and (-2.5 <= w <= 0.5)
 
-    # Also include a 12 N lateral push against the Upper Left Side Stop (simulating plugging in a tight USB-C cable!)
+    # Also include a 12 N lateral push against the Upper Left Sculpted Cheek (plugging in a tight USB-C cable!)
     def on_tier2_left_stop(x: float, y: float, z: float) -> bool:
         dy, dz = y - p.t2_y0, z - p.t2_z0
         u = dy * ca2 + dz * sa2
         w = -dy * sa2 + dz * ca2
-        return (x <= -145.5) and (92.0 <= u <= 110.0) and (-1.0 <= w <= 7.0)
+        return (-147.5 <= x <= -145.5) and (10.0 <= u <= 105.0) and (0.0 <= w <= 8.5)
 
     fea_static = run_static_fea(
         step_path=asm_step,
@@ -394,20 +395,20 @@ def main() -> None:
     render_multiview(
         asm_stl,
         renders_dir / "01_stand_multiview.png",
-        title="OP-1F + OP-XY Dual Stand V2 (Lightweight + Lateral Stops)",
-        colors=("#3A7CA5",),
+        title="OP-1F + OP-XY Dual Stand V3 (Sculpted Floating-Arch Cradle)",
+        colors=("#6E4427",),
     )
     render_multiview(
         [asm_stl, out_dir / "mockups" / "synths_opxy_op1f.stl"],
         renders_dir / "02_assembly_synths.png",
-        title="Stand V2 + OP-XY (Lower) & OP-1F (Upper)",
-        colors=("#3A7CA5", "#2B2D42"),
+        title="Stand V3 + OP-XY (Lower) & OP-1F (Upper)",
+        colors=("#6E4427", "#2B2D42"),
     )
     render_multiview(
         [asm_stl, out_dir / "mockups" / "synths_opxy_op1f.stl", out_dir / "mockups" / "decksavers.stl"],
         renders_dir / "03_assembly_with_decksavers.png",
-        title="Stand V2 + Both Synths + Decksavers Seated",
-        colors=("#3A7CA5", "#2B2D42", "#F4A261"),
+        title="Stand V3 + Both Synths + Decksavers Seated",
+        colors=("#6E4427", "#2B2D42", "#F4A261"),
         opacities=(1.0, 1.0, 0.35),
     )
     render_engineering_closeups(out_dir, renders_dir)
@@ -417,7 +418,7 @@ def main() -> None:
         render_stability(
             worst_report,
             renders_dir / "07_stability_worst_case.png",
-            title="Worst-Case Stability: ONLY OP-XY (900 g) on Upper Tier + 20 N Press",
+            title="Worst-Case Stability V3: ONLY OP-XY (900 g) on Upper Tier + 20 N Press",
         )
     render_fea(fea_static, renders_dir / "08_fea_von_mises.png", scalar="von_mises_MPa")
     render_fea(fea_static, renders_dir / "09_fea_displacement.png", scalar="disp_mag_mm")

@@ -4,11 +4,11 @@
       "watertight": true,
       "fits_p1s": true,
       "size_mm": [
-        133.12,
-        249.0,
-        11.0
+        148.87,
+        248.0,
+        12.0
       ],
-      "bed_contact_area_mm2": 9459.0,
+      "bed_contact_area_mm2": 13856.4,
       "overhang_gt45_mm2": 0.0,
       "severe_overhang_gt60_mm2": 0.0,
       "warnings": []
@@ -17,11 +17,11 @@
       "watertight": true,
       "fits_p1s": true,
       "size_mm": [
-        133.12,
-        249.0,
-        11.0
+        148.87,
+        248.0,
+        12.0
       ],
-      "bed_contact_area_mm2": 9622.9,
+      "bed_contact_area_mm2": 11797.1,
       "overhang_gt45_mm2": 0.0,
       "severe_overhang_gt60_mm2": 0.0,
       "warnings": []
@@ -30,11 +30,11 @@
       "watertight": true,
       "fits_p1s": true,
       "size_mm": [
-        235.4,
-        19.5,
-        18.0
+        222.7,
+        222.31,
+        20.0
       ],
-      "bed_contact_area_mm2": 4228.8,
+      "bed_contact_area_mm2": 4709.1,
       "overhang_gt45_mm2": 0.0,
       "severe_overhang_gt60_mm2": 0.0,
       "warnings": []
@@ -43,11 +43,11 @@
       "watertight": true,
       "fits_p1s": true,
       "size_mm": [
-        227.12,
-        227.12,
-        17.0
+        222.67,
+        222.67,
+        19.5
       ],
-      "bed_contact_area_mm2": 5547.6,
+      "bed_contact_area_mm2": 4812.6,
       "overhang_gt45_mm2": 0.0,
       "severe_overhang_gt60_mm2": 0.0,
       "warnings": []
@@ -56,11 +56,11 @@
       "watertight": true,
       "fits_p1s": true,
       "size_mm": [
-        235.4,
-        19.5,
-        18.0
+        222.7,
+        222.31,
+        20.0
       ],
-      "bed_contact_area_mm2": 4228.8,
+      "bed_contact_area_mm2": 4709.1,
       "overhang_gt45_mm2": 0.0,
       "severe_overhang_gt60_mm2": 0.0,
       "warnings": []
@@ -69,11 +69,11 @@
       "watertight": true,
       "fits_p1s": true,
       "size_mm": [
-        227.12,
-        227.12,
-        17.0
+        222.67,
+        222.67,
+        19.5
       ],
-      "bed_contact_area_mm2": 5547.6,
+      "bed_contact_area_mm2": 4812.6,
       "overhang_gt45_mm2": 0.0,
       "severe_overhang_gt60_mm2": 0.0,
       "warnings": []
@@ -82,11 +82,11 @@
       "watertight": true,
       "fits_p1s": true,
       "size_mm": [
-        235.4,
-        15.0,
-        10.0
+        221.96,
+        221.96,
+        10.5
       ],
-      "bed_contact_area_mm2": 3459.3,
+      "bed_contact_area_mm2": 3626.2,
       "overhang_gt45_mm2": 0.0,
       "severe_overhang_gt60_mm2": 0.0,
       "warnings": []
@@ -94,180 +94,180 @@
   },
   "slicing": {
     "01_cheek_left": {
-      "filament_g": 50.2,
-      "time_str": "3h 59m 52s",
-      "time_s": 14392
+      "filament_g": 64.7,
+      "time_str": "5h 9m 11s",
+      "time_s": 18551
     },
     "02_cheek_right": {
-      "filament_g": 51.2,
-      "time_str": "4h 4m 34s",
-      "time_s": 14674
+      "filament_g": 57.6,
+      "time_str": "4h 36m 45s",
+      "time_s": 16605
     },
     "03_bar_lower_front": {
-      "filament_g": 25.3,
-      "time_str": "1h 51m 59s",
-      "time_s": 6719
+      "filament_g": 34.0,
+      "time_str": "2h 31m 59s",
+      "time_s": 9119
     },
     "04_bar_lower_rear": {
-      "filament_g": 34.9,
-      "time_str": "2h 32m 8s",
-      "time_s": 9128
+      "filament_g": 35.9,
+      "time_str": "2h 37m 2s",
+      "time_s": 9422
     },
     "05_bar_upper_front": {
-      "filament_g": 25.3,
-      "time_str": "1h 51m 59s",
-      "time_s": 6719
+      "filament_g": 34.0,
+      "time_str": "2h 31m 59s",
+      "time_s": 9119
     },
     "06_bar_upper_rear": {
-      "filament_g": 34.9,
-      "time_str": "2h 32m 0s",
-      "time_s": 9120
+      "filament_g": 35.9,
+      "time_str": "2h 37m 2s",
+      "time_s": 9422
     },
     "07_bar_base_rear": {
-      "filament_g": 17.8,
-      "time_str": "1h 20m 36s",
-      "time_s": 4836
+      "filament_g": 20.7,
+      "time_str": "1h 35m 25s",
+      "time_s": 5725
     },
     "TOTAL": {
-      "filament_g": 239.6,
-      "time_s": 65588,
-      "time_str": "18h 13m"
+      "filament_g": 282.9,
+      "time_s": 77963,
+      "time_str": "21h 39m"
     }
   },
   "stability": {
     "A_recommended_opxy_bottom_op1f_top_20N_press": {
-      "total_mass_kg": 1.729,
+      "total_mass_kg": 1.772,
       "system_com_mm": [
-        0.3,
-        107.2,
-        66.5
+        -0.6,
+        107.4,
+        69.2
       ],
       "static_is_stable": true,
-      "static_margin_mm": 107.2,
-      "static_tipping_angle_deg": 58.2,
+      "static_margin_mm": 107.4,
+      "static_tipping_angle_deg": 57.2,
       "directional_margins_mm": {
-        "+X": 121.7,
-        "-X": 122.3,
-        "+Y": 141.8,
-        "-Y": 107.2
+        "+X": 159.1,
+        "-X": 157.9,
+        "+Y": 140.6,
+        "-Y": 107.4
       },
       "loaded_is_stable": true,
-      "loaded_margin_mm": 54.2,
-      "slide_sf_silicone": 2.4,
-      "slide_sf_bare_pla": 0.86,
+      "loaded_margin_mm": 53.4,
+      "slide_sf_silicone": 2.43,
+      "slide_sf_bare_pla": 0.87,
       "max_force_down_rear_n": "inf",
-      "max_force_normal30_rear_n": 87.8,
+      "max_force_normal30_rear_n": 82.8,
       "max_force_horiz_back_top_n": 16.4,
-      "max_force_down_right_overhang_n": 129.0,
+      "max_force_down_right_overhang_n": "inf",
       "warnings": []
     },
     "B_worst_case_opxy_top_op1f_bottom_20N_press": {
-      "total_mass_kg": 1.729,
+      "total_mass_kg": 1.772,
       "system_com_mm": [
-        0.3,
-        126.2,
-        79.9
-      ],
-      "static_is_stable": true,
-      "static_margin_mm": 121.7,
-      "static_tipping_angle_deg": 56.7,
-      "directional_margins_mm": {
-        "+X": 121.7,
-        "-X": 122.3,
-        "+Y": 122.8,
-        "-Y": 126.2
-      },
-      "loaded_is_stable": true,
-      "loaded_margin_mm": 44.7,
-      "slide_sf_silicone": 2.4,
-      "slide_sf_bare_pla": 0.86,
-      "max_force_down_rear_n": "inf",
-      "max_force_normal30_rear_n": 76.0,
-      "max_force_horiz_back_top_n": 14.2,
-      "max_force_down_right_overhang_n": 129.0,
-      "warnings": []
-    },
-    "C_storage_both_with_decksavers": {
-      "total_mass_kg": 2.209,
-      "system_com_mm": [
-        0.2,
-        121.7,
+        -0.6,
+        126.0,
         82.4
       ],
       "static_is_stable": true,
-      "static_margin_mm": 121.7,
-      "static_tipping_angle_deg": 55.9,
+      "static_margin_mm": 122.0,
+      "static_tipping_angle_deg": 56.0,
       "directional_margins_mm": {
-        "+X": 121.8,
-        "-X": 122.2,
-        "+Y": 127.3,
-        "-Y": 121.7
+        "+X": 159.1,
+        "-X": 157.9,
+        "+Y": 122.0,
+        "-Y": 126.0
       },
       "loaded_is_stable": true,
-      "loaded_margin_mm": 121.7,
+      "loaded_margin_mm": 44.1,
+      "slide_sf_silicone": 2.43,
+      "slide_sf_bare_pla": 0.87,
+      "max_force_down_rear_n": "inf",
+      "max_force_normal30_rear_n": 71.9,
+      "max_force_horiz_back_top_n": 14.2,
+      "max_force_down_right_overhang_n": "inf",
+      "warnings": []
+    },
+    "C_storage_both_with_decksavers": {
+      "total_mass_kg": 2.252,
+      "system_com_mm": [
+        -0.5,
+        121.6,
+        84.8
+      ],
+      "static_is_stable": true,
+      "static_margin_mm": 121.6,
+      "static_tipping_angle_deg": 55.1,
+      "directional_margins_mm": {
+        "+X": 159.0,
+        "-X": 158.0,
+        "+Y": 126.4,
+        "-Y": 121.6
+      },
+      "loaded_is_stable": true,
+      "loaded_margin_mm": 121.6,
       "slide_sf_silicone": null,
       "slide_sf_bare_pla": null,
       "max_force_down_rear_n": "inf",
-      "max_force_normal30_rear_n": 100.7,
+      "max_force_normal30_rear_n": 94.6,
       "max_force_horiz_back_top_n": 18.8,
-      "max_force_down_right_overhang_n": 164.9,
+      "max_force_down_right_overhang_n": "inf",
       "warnings": []
     },
     "D_asymmetric_only_opxy_on_upper_tier_20N_press": {
-      "total_mass_kg": 1.14,
+      "total_mass_kg": 1.183,
       "system_com_mm": [
-        0.4,
-        161.1,
-        101.2
+        -0.9,
+        159.4,
+        102.8
       ],
       "static_is_stable": true,
-      "static_margin_mm": 87.9,
-      "static_tipping_angle_deg": 41.0,
+      "static_margin_mm": 88.6,
+      "static_tipping_angle_deg": 40.7,
       "directional_margins_mm": {
-        "+X": 121.6,
-        "-X": 122.4,
-        "+Y": 87.9,
-        "-Y": 161.1
+        "+X": 159.4,
+        "-X": 157.6,
+        "+Y": 88.6,
+        "-Y": 159.4
       },
       "loaded_is_stable": true,
-      "loaded_margin_mm": 15.3,
-      "slide_sf_silicone": 1.99,
-      "slide_sf_bare_pla": 0.71,
+      "loaded_margin_mm": 15.1,
+      "slide_sf_silicone": 2.02,
+      "slide_sf_bare_pla": 0.72,
       "max_force_down_rear_n": "inf",
-      "max_force_normal30_rear_n": 35.9,
-      "max_force_horiz_back_top_n": 6.7,
-      "max_force_down_right_overhang_n": 84.9,
+      "max_force_normal30_rear_n": 34.8,
+      "max_force_horiz_back_top_n": 6.9,
+      "max_force_down_right_overhang_n": "inf",
       "warnings": []
     },
     "mujoco_scenario_D": {
       "tipped_over": false,
       "max_tilt_deg": 0.04,
       "final_tilt_deg": 0.01,
-      "max_lateral_slip_mm": 3.05
+      "max_lateral_slip_mm": 2.95
     }
   },
   "fea": {
     "material": "PLA",
     "e_eff_mpa": 1499.8,
-    "nodes": 22925,
-    "elements_c3d10": 10933,
+    "nodes": 29166,
+    "elements_c3d10": 14524,
     "total_applied_force_n": 44.6,
-    "max_displacement_mm": 0.2669,
+    "max_displacement_mm": 0.3971,
     "max_displacement_location_mm": [
-      8.2,
-      209.7,
-      118.9
+      8.4,
+      213.3,
+      120.1
     ],
-    "effective_stiffness_n_per_mm": 166.9,
-    "max_von_mises_mpa": 1.27,
-    "p99_von_mises_mpa": 0.66,
-    "safety_factor_xy": 35.3,
-    "safety_factor_z_interlayer": 17.3,
+    "effective_stiffness_n_per_mm": 112.2,
+    "max_von_mises_mpa": 1.32,
+    "p99_von_mises_mpa": 0.73,
+    "safety_factor_xy": 34.1,
+    "safety_factor_z_interlayer": 16.7,
     "modal_frequencies_hz": [
-      186.0,
-      282.5,
-      325.2,
-      373.1
+      164.7,
+      216.3,
+      221.1,
+      230.0
     ]
   }
 }
