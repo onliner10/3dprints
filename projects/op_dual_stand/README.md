@@ -1,6 +1,6 @@
 # Stojak biurkowy 2-poziomowy V3 (Sculpted): Teenage Engineering OP-1 Field + OP-XY (z Decksaverami)
 
-Estetyczny, rzeźbiony stojak dwupoziomowy inspirowany butikowymi stojakami z drewna orzechowego — zaprojektowany od podstaw pod **100% bezpodporowy druk FDM na Bambu Lab P1S** (`256 × 256 × 256 mm`), klejony **cyjanoakrylem (CA)** na ukrytych złączach wpust–wypust (`282,9 g` PLA).
+Estetyczny, rzeźbiony stojak dwupoziomowy inspirowany butikowymi stojakami z drewna orzechowego — zaprojektowany od podstaw pod **100% bezpodporowy druk FDM na Bambu Lab P1S** (`256 × 256 × 256 mm`), klejony **cyjanoakrylem (CA)** na ukrytych złączach wpust–wypust (`282,8 g` PLA).
 
 ## Najważniejsze cechy wersji V3
 
@@ -12,27 +12,29 @@ Estetyczny, rzeźbiony stojak dwupoziomowy inspirowany butikowymi stojakami z dr
     - **Decksaver `DS-PC-OP1XY` (`290 mm`)** wpada czysto między boki z luzem `0,5 mm/stronę` i zdejmuje się pionowo do góry bez wyjmowania dolnego syntezatora.
     - Gołe **OP-1 Field / OP-XY (`288 mm`)** mają maks. `±1,5 mm` luzu, nie przesuwają się przy wpinaniu/wypinaniu kabli i dotykają wyłącznie miękkiego filcu.
   - Szeroki rozstaw podstawy **`317 × 248 mm`** (boki na zewnątrz sprzętu) sprawia, że syntezatory nie wystają poza bazę — **nie da się ich przewrócić na bok naciskiem z góry (`F_tip = ∞`)**!
-- **Zero zasłaniania portów, włącznika `POWER` ani pitchbendu (`0,0 mm³` kolizji)**:
-  - **Prawy bok (`02_cheek_right`)**: zachowuje pasujące zaokrąglone rogi z przodu (`7 mm` przed włącznikiem `POWER`) i z tyłu (`8,5–10,4 mm` za gniazdem `Audio OUT`), a cały pas środkowy (`u = 13,5..94 mm`) opada głęboko poniżej obudowy (`w = -4,5 mm`) — 100% swobodny dostęp do przełącznika zasilania, USB-C i wszystkich gniazd 3,5 mm.
+- **Zero zasłaniania portów (w tym bocznych kątowych kabli USB-C), włącznika `POWER` ani pitchbendu (`0,0 mm³` kolizji)**:
+  - **Prawy bok (`02_cheek_right`)**: zachowuje pasujące zaokrąglone rogi z przodu (`7 mm` przed włącznikiem `POWER`) i z tyłu (`8,5–10,4 mm` za gniazdem `Audio OUT`), a cały pas portów (`u = 16,5..91,5 mm`) opada głęboko na **`w = -8,5 mm` (`15,3 mm` poniżej osi gniazd!)** — pełny luz dla bocznych kątowych wtyków USB-C, włącznika `POWER` i wtyków 3,5 mm.
   - **Pitchbend OP-XY**: przedni ogranicznik na obu poziomach zaczyna się dopiero `84 mm` od lewej krawędzi (`X = -60 mm`).
   - **Otwarty spód**: nie zasłania pasywnego radiatora basowego na spodzie **OP-1 Field** i pozwala urządzeniom stać na ich 4 fabrycznych nóżkach na filcowych belkach.
 
 ---
 
-## Ustawienia druku na Bambu Lab P1S — 100% BEZ PODPÓR
+## Gotowe pliki do wrzucenia do Bambu Studio (Bambu Lab P1S — 0 PODPÓR!)
 
-Wszystkie 7 plików w [`out/parts/`](out/parts/) jest **już ułożonych płasko w docelowej orientacji druku** (w tym 5 schowanych belek `307 mm` fabrycznie obróconych o `45°` po przekątnej!) i ma dokładnie **`0,0 mm²` nawisów > 45° — PODPORY WYŁĄCZONE**.
+### Opcja A — Najprostsza: gotowe płyty `.3mf` w [`out/bambu_p1s/`](out/bambu_p1s/)
+Każdy plik `.3mf` ma części **już ułożone, wycentrowane na stole `256 × 256 mm` P1S i zweryfikowane poza strefą wyłączoną noża filamentu P1S (`18 × 28 mm` w lewym przednim rogu)**, z odstępem `8,3 mm` między belkami na płytach parzystych. Przeciągnij po kolei do Bambu Studio i drukuj bez podpór:
 
-| Plik STL / STEP | Wymiary na stole P1S [mm] | Orientacja / Płyta P1S | Masa PLA [g] |
-|---|---:|---|---:|
-| `01_cheek_left.stl` | `148,9 × 248,0 × 12,0` | Płyta 1 (gładka strona na stole, 5 gniazd CA do góry) | `64,7 g` |
-| `02_cheek_right.stl` | `148,9 × 248,0 × 12,0` | Płyta 1 (obrócona 180° obok lewego boku, lub osobna płyta) | `57,6 g` |
-| `03_bar_lower_front.stl` | `222,7 × 222,3 × 20,0` | Płyta 2 (gotowe `45°` po przekątnej!) | `34,0 g` |
-| `04_bar_lower_rear.stl` | `222,7 × 222,7 × 19,5` | Płyta 2 (równolegle obok `03`, łącznie ~`242 × 242 mm`) | `35,9 g` |
-| `05_bar_upper_front.stl` | `222,7 × 222,3 × 20,0` | Płyta 3 (równolegle z `06`, gotowe `45°`) | `34,0 g` |
-| `06_bar_upper_rear.stl` | `222,7 × 222,7 × 19,5` | Płyta 3 (gotowe `45°`) | `35,9 g` |
-| `07_bar_base_rear.stl` | `222,0 × 222,0 × 10,5` | Płyta 4 (lub dołożona na wolne miejsce, gotowe `45°`) | `20,7 g` |
-| **RAZEM (V3)** | **3–4 płyty robocze P1S** | **0 podpór · 7/7 watertight** | **`282,9 g`** |
+| Plik `.3mf` (Bambu Studio) | Części na płycie | Obrys na P1S [mm] | Zapas od strefy noża `18×28` | Masa PLA [g] |
+|---|---|---:|---:|---:|
+| [`plate_1a_cheek_left.3mf`](out/bambu_p1s/plate_1a_cheek_left.3mf) | `01_cheek_left` (lewy rzeźbiony bok) | `248,0 × 149,4` | `+31,3 mm` | `65,8 g` |
+| [`plate_1b_cheek_right.3mf`](out/bambu_p1s/plate_1b_cheek_right.3mf) | `02_cheek_right` (prawy bok z wycięciem I/O) | `248,0 × 149,4` | `+25,3 mm` | `56,6 g` |
+| [`plate_2_bars_lower.3mf`](out/bambu_p1s/plate_2_bars_lower.3mf) | `03_bar_lower_front` + `04_bar_lower_rear` (`gap 8,3 mm`) | `236,8 × 236,9` | `+127,2 mm` | `69,8 g` |
+| [`plate_3_bars_upper.3mf`](out/bambu_p1s/plate_3_bars_upper.3mf) | `05_bar_upper_front` + `06_bar_upper_rear` (`gap 8,3 mm`) | `236,8 × 236,9` | `+127,2 mm` | `69,8 g` |
+| [`plate_4_stretcher.3mf`](out/bambu_p1s/plate_4_stretcher.3mf) | `07_bar_base_rear` (tylna rozpórka nóg) | `222,0 × 222,0` | `+142,5 mm` | `20,7 g` |
+| **RAZEM (V3)** | **5 czystych płyt P1S · 7/7 watertight** | **`0,0 mm²` nawisów > 45°** | **0 kolizji ze strefą P1S** | **`282,8 g`** |
+
+### Opcja B — Pojedyncze pliki `.step` (idealnie gładkie łuki!) i `.stl` w [`out/parts/`](out/parts/)
+Jeśli chcesz mieć idealnie gładkie analityczne krzywe na rzeźbionych bokach (bez teselacji STL), możesz wrzucić do Bambu Studio pojedyncze pliki **`.step`** z [`out/parts/`](out/parts/) — wszystkie 7 części jest już ułożonych płasko w gotowej orientacji druku!
 
 ### Zalecane parametry w Bambu Studio
 - **Filament**: **Bambu PLA Wood (Black Walnut)** / PLA Matte / PLA+
@@ -71,17 +73,17 @@ Wystarczy 1 arkusz A4 samoprzylepnego filcu `1 mm`. Dotnij paski:
 
 ## Podsumowanie weryfikacji inżynierskiej (`simulate.py` — V1 vs V3)
 
-| Test / Symulacja | V1 (`457,5 g`) | **V3 Sculpted (`282,9 g`, -38,2%)** | Status |
+| Test / Symulacja | V1 (`457,5 g`) | **V3 Sculpted (`282,8 g`, -38,2%)** | Status |
 |---|---|---|---|
-| Kolizja B-Rep: syntezatory + pitchbend + realne wtyki TE / Decksavery | `0,0 / 0,0 mm³` | **`0,0 / 0,0 mm³`** | PASS |
+| Kolizja B-Rep: syntezatory + pitchbend + kątowe USB-C + jacki / Decksavery | `0,0 / 0,0 mm³` | **`0,0 / 0,0 mm³`** | PASS |
 | Drukowalność 7 części na Bambu P1S (`<= 250 mm`, nawisy >45°) | 7/7 OK, `0,0 mm²` | **7/7 watertight, `0,0 mm²` (0 podpór!)** | PASS |
-| Stabilność A (OP-XY dół, OP-1F góra + 20 N prostopadle do 30°) | Kąt `60,3°`, CoP `+47,4 mm`, `F_tip = 67,0 N` | **Kąt `57,2°`, CoP `+53,4 mm`, `F_tip = 82,8 N` (~8,4 kg), `SF poślizgu = 2,43×`** | PASS |
-| Stabilność B (odwrócony: cięższy OP-XY góra + 20 N) | Kąt `54,8°`, CoP `+38,5 mm`, `F_tip = 58,2 N` | **Kąt `56,0°`, CoP `+44,1 mm`, `F_tip = 71,9 N` (~7,3 kg)** | PASS |
-| Stabilność C (oba urządzenia + oba Decksavery, `2,25 kg`) | Kąt `54,8°`, CoM `+116,3 mm` | **Kąt `55,1°`, CoM `+121,6 mm`, `F_tip = 94,6 N`** | PASS |
-| Stabilność D (skrajny: **puste dolne piętro**, tylko OP-XY na górze + 20 N) | Kąt `40,7°`, CoP `+11,6 mm`, `F_tip = 29,7 N` | **Kąt `40,7°`, CoP `+15,1 mm`, `F_tip = 34,8 N`, MuJoCo: `0,04°` przechyłu** | PASS |
+| Stabilność A (OP-XY dół, OP-1F góra + 20 N prostopadle do 30°) | Kąt `60,3°`, CoP `+47,4 mm`, `F_tip = 67,0 N` | **Kąt `57,0°`, CoP `+53,3 mm`, `F_tip = 82,2 N` (~8,4 kg), `SF poślizgu = 2,43×`** | PASS |
+| Stabilność B (odwrócony: cięższy OP-XY góra + 20 N) | Kąt `54,8°`, CoP `+38,5 mm`, `F_tip = 58,2 N` | **Kąt `55,9°`, CoP `+44,0 mm`, `F_tip = 71,3 N` (~7,3 kg)** | PASS |
+| Stabilność C (oba urządzenia + oba Decksavery, `2,25 kg`) | Kąt `54,8°`, CoM `+116,3 mm` | **Kąt `55,0°`, CoM `+121,6 mm`, `F_tip = 93,9 N`** | PASS |
+| Stabilność D (skrajny: **puste dolne piętro**, tylko OP-XY na górze + 20 N) | Kąt `40,7°`, CoP `+11,6 mm`, `F_tip = 29,7 N` | **Kąt `40,7°`, CoP `+15,0 mm`, `F_tip = 34,6 N`, MuJoCo: `0,04°` przechyłu** | PASS |
 | Nacisk pionowy na boczną krawędź sprzętu (`X = +138 mm`) | `168,5 N` | **`∞ N` (boki szersze niż sprzęt!)** | PASS |
-| 3D FEA statyczne (CalculiX `C3D10`, `44,6 N` w tym **`12 N` boczne**) | `0,045 mm`, `SF_Z = 48,3×` | **Max ugięcie `0,397 mm`, sztywność `112 N/mm`, max VM `1,32 MPa`, `SF_XY = 34,1×`, `SF_Z = 16,7×`** | PASS |
-| 3D FEA modalne (1. częstotliwość własna) | `f1 = 314,6 Hz` | **`f1 = 164,7 Hz`** (zero pływania / rezonansu) | PASS |
+| 3D FEA statyczne (CalculiX `C3D10`, `44,6 N` w tym **`12 N` boczne**) | `0,045 mm`, `SF_Z = 48,3×` | **Max ugięcie `0,404 mm`, sztywność `110 N/mm`, max VM `1,33 MPa`, `SF_XY = 33,9×`, `SF_Z = 16,6×`** | PASS |
+| 3D FEA modalne (1. częstotliwość własna) | `f1 = 314,6 Hz` | **`f1 = 165,1 Hz`** (zero pływania / rezonansu) | PASS |
 
 ### Jak odtworzyć pliki i symulacje
 

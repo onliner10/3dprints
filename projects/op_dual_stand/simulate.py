@@ -423,9 +423,53 @@ def main() -> None:
     render_fea(fea_static, renders_dir / "08_fea_von_mises.png", scalar="von_mises_MPa")
     render_fea(fea_static, renders_dir / "09_fea_displacement.png", scalar="disp_mag_mm")
 
+    # Render top-down Bambu Lab P1S 256x256 mm plate layout verification image
+    if "bambu_p1s_plates" in manifest:
+        import matplotlib.pyplot as plt
+        import trimesh
+        from design import _footprint_2d
+
+        plates = list(manifest["bambu_p1s_plates"].items())
+        ncols = 2
+        nrows = math.ceil(len(plates) / ncols)
+        fig, axes = plt.subplots(nrows, ncols, figsize=(10.5, 5.2 * nrows), dpi=150)
+        axes_flat = axes.ravel() if hasattr(axes, "ravel") else [axes]
+        for ax, (pname, pinfo) in zip(axes_flat, plates):
+            sc = trimesh.load(pinfo["file"])
+            ax.add_patch(plt.Rectangle((0, 0), 256, 256, fill=True, facecolor="#F5F6F8", edgecolor="#1E293B", lw=1.8))
+            ax.add_patch(plt.Rectangle((3, 3), 250, 250, fill=False, edgecolor="#94A3B8", lw=0.9, ls="--"))
+            # Bambu Lab P1S front-left filament cutter exclusion zone (18 x 28 mm)
+            ax.add_patch(
+                plt.Rectangle(
+                    (0, 0), 18, 28, fill=True, facecolor="#EF4444", edgecolor="#B91C1C", alpha=0.28, hatch="///", lw=1.0
+                )
+            )
+            ax.text(21, 10, "P1S cutter\n18×28", fontsize=6.5, color="#B91C1C", va="center")
+            for gname, geom in sc.geometry.items():
+                poly = _footprint_2d(geom)
+                geoms = poly.geoms if hasattr(poly, "geoms") else [poly]
+                for g in geoms:
+                    xs, ys = g.exterior.xy
+                    ax.fill(xs, ys, facecolor="#6E4427", edgecolor="#3E2312", alpha=0.88, lw=1.0)
+            gap_txt = f" | gap {pinfo['min_part_gap_mm']} mm" if pinfo["min_part_gap_mm"] is not None else ""
+            clr_txt = f" | cutter +{pinfo['cutter_zone_clearance_mm']} mm" if "cutter_zone_clearance_mm" in pinfo else ""
+            ax.set_title(f"{pname}.3mf\n{pinfo['footprint_mm'][0]}×{pinfo['footprint_mm'][1]} mm{gap_txt}{clr_txt}", fontsize=9.5)
+            ax.set_xlim(-6, 262)
+            ax.set_ylim(-6, 262)
+            ax.set_aspect("equal")
+            ax.set_xlabel("X [mm]")
+            ax.set_ylabel("Y [mm]")
+            ax.grid(True, alpha=0.25)
+        for ax in axes_flat[len(plates) :]:
+            ax.axis("off")
+        fig.suptitle("Bambu Lab P1S (256 × 256 mm) — Gotowe płyty .3mf (0 podpór, poza strefą noża 18×28 mm)", fontsize=11.5, fontweight="bold")
+        fig.tight_layout()
+        fig.savefig(str(renders_dir / "10_bambu_p1s_plates.png"))
+        plt.close(fig)
+
     (out_dir / "simulation_report.json").write_text(json.dumps(results, indent=2) + "\n")
     print(f"Saved full simulation report to {out_dir / 'simulation_report.json'}")
-    print(f"Saved 9 inspection renders in {renders_dir}")
+    print(f"Saved 10 inspection renders in {renders_dir}")
 
 
 if __name__ == "__main__":

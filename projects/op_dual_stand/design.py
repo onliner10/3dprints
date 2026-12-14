@@ -61,12 +61,12 @@ class StandParams:
     # --- Tier 1 (Lower, 15 deg) datum (synth bottom-front corner ON 1 mm felt) ---
     t1_angle_deg: float = 15.0
     t1_y0: float = 10.0
-    t1_z0: float = 20.5
+    t1_z0: float = 21.0
 
     # --- Tier 2 (Upper, 30 deg) datum (synth bottom-front corner ON 1 mm felt) ---
     t2_angle_deg: float = 30.0
     t2_y0: float = 123.0  # Keeps 113 mm spacing -> pure vertical Decksaver lift clearance!
-    t2_z0: float = 83.5
+    t2_z0: float = 84.0
 
     # --- Sleek tall-section crossbars (2x stiffer!) & blind CA-glue mortise joints ---
     bar_depth: float = 11.5
@@ -124,8 +124,8 @@ def build_cheek_profile_with_radii(p: StandParams, side: str) -> list[tuple[tupl
     - Slender swept rear leg with concave mid-century back spine (cuts dead mass while keeping 248 mm stance!).
     - High airy floating under-bridge arch for desk lightness & hidden cable routing.
     - Silky-smooth rounded cradle horns wrapping both ends of both OP-1F and OP-XY (and Decksavers!).
-    - Right cheek features a deep swooping I/O bay (w = -4.5 mm across u = 13..95 mm) keeping POWER,
-      USB-C, and all 3.5 mm jacks 100% open.
+    - Right cheek features a deep swooping I/O bay (w = -8.5 mm -> 15.3 mm below port center across u = 16..92 mm)
+      giving generous clearance for sideways 90-degree USB-C cables, 3.5 mm plugs, and the POWER switch!
     """
     is_right = side == "right"
 
@@ -138,9 +138,9 @@ def build_cheek_profile_with_radii(p: StandParams, side: str) -> list[tuple[tupl
     # Shared graceful floating-arch bottom + slender concave-swept rear leg
     pts: list[tuple[tuple[float, float], float]] = [
         ((p.base_y_front, 0.0), 0.0),       # Front foot front edge (crisp on desk)
-        ((42.0, 0.0), 8.0),                 # Smooth upward arch transition from front foot
-        ((64.0, 12.0), 16.0),               # Gentle arch under Tier 1 mid
-        ((114.0, 16.0), 16.0),              # Solid rib below lower_rear mortise (Z~33..42)
+        ((44.0, 0.0), 8.0),                 # Smooth upward arch transition from front foot
+        ((68.0, 10.0), 16.0),               # Graceful floating arch under Tier 1 mid
+        ((115.0, 15.0), 16.0),              # Solid rib below lower_rear mortise
         ((162.0, 64.0), 22.0),              # High sculptural floating arch apex under Tier 2!
         ((194.0, 50.0), 14.0),              # Graceful curve down into slender rear leg
         ((204.0, 0.0), 8.0),                # Rear foot front edge
@@ -168,28 +168,33 @@ def build_cheek_profile_with_radii(p: StandParams, side: str) -> list[tuple[tupl
                 (t1(12.0, 7.5), 6.0),       # Tier 1 side rim -> front horn rise
                 (t1(2.5, 10.0), 3.6),       # Tier 1 front horn inner crest
                 (t1(-5.5, 9.0), 3.8),       # Tier 1 front horn outer crest
-                ((p.base_y_front, 11.0), 4.5),  # Sleek sculpted prow
+                ((p.base_y_front, 11.5), 4.5),  # Sleek sculpted prow
             ]
         )
     else:
-        # RIGHT CHEEK: matching sculpted front & rear cradle horns + deep swooping I/O port bay (w = -4.5 mm)
+        # RIGHT CHEEK: matching sculpted front & rear cradle horns + generous deep I/O bay (w = -8.5 mm!)
+        # 15.3 mm below USB-C & 3.5 mm centers + 80 mm wide bay -> effortless sideways 90-deg USB-C routing!
         pts.extend(
             [
                 (t2(103.5, 11.5), 4.0),     # Tier 2 rear horn (8.5-10.4 mm behind real Audio OUT!)
                 (t2(97.0, 10.5), 2.5),      # Rear horn front edge
-                (t2(94.0, -4.5), 4.5),      # Swoop smoothly BELOW all 3.5 mm jacks & USB-C!
-                (t2(13.5, -4.5), 4.5),      # Deep open bay under protruding POWER switch (u=16.5..26.5)
+                (t2(94.5, -4.0), 3.0),      # Clears upper_rear blind mortise (u=98..107) cleanly
+                (t2(91.5, -8.5), 5.0),      # Deep smooth floor: 15.3 mm below ALL 3.5 mm & USB-C port centers!
+                (t2(16.5, -8.5), 5.0),      # Clears sideways 90-deg USB-C & protruding POWER switch!
+                (t2(13.0, -4.0), 3.0),      # Clears front blind mortise (u=1.5..10) cleanly
                 (t2(9.5, 7.0), 2.5),        # Front sculpted horn (7.0 mm IN FRONT of POWER switch!)
                 (t2(-5.5, 8.0), 3.8),       # Tier 2 front horn outer crest
                 (t2(-5.5, -13.5), 5.5),     # Under Tier 2 front bar -> scalloped waist
                 (t1(113.0, 11.5), 4.0),     # Tier 1 rear sculpted cradle horn
                 (t1(103.5, 11.5), 4.0),     # Tier 1 rear horn inner crest
                 (t1(97.0, 10.5), 2.5),      # Rear horn front edge
-                (t1(94.0, -4.5), 4.5),      # Swoop smoothly BELOW all 3.5 mm jacks & USB-C!
-                (t1(13.5, -4.5), 4.5),      # Deep open bay under protruding POWER switch
+                (t1(94.5, -4.0), 3.0),      # Clears lower_rear blind mortise cleanly
+                (t1(91.5, -8.5), 5.0),      # Deep smooth floor: 15.3 mm below ALL 3.5 mm & USB-C port centers!
+                (t1(16.5, -8.5), 5.0),      # Clears sideways 90-deg USB-C & protruding POWER switch!
+                (t1(13.0, -4.0), 3.0),      # Clears front blind mortise cleanly
                 (t1(9.5, 7.0), 2.5),        # Front sculpted horn
                 (t1(-5.5, 8.0), 3.8),       # Tier 1 front horn outer crest
-                ((p.base_y_front, 11.0), 4.5),  # Sleek sculpted prow
+                ((p.base_y_front, 11.5), 4.5),  # Sleek sculpted prow
             ]
         )
 
@@ -224,7 +229,7 @@ def _bar_specs(p: StandParams) -> dict[str, dict]:
             "lip_u": (-f - p.lip_wall_thk, -f),
             "lip_w": (w_bot, p.front_lip_h_above_felt),
             "lip_x": (p.front_lip_x_start, p.x_inner),
-            "print_rot_z_deg": 45.0,
+            "print_rot_z_deg": -45.0,
         },
         "lower_rear": {
             "plane": tier_plane_yz(p.t1_y0, p.t1_z0, p.t1_angle_deg),
@@ -235,7 +240,7 @@ def _bar_specs(p: StandParams) -> dict[str, dict]:
             "lip_u": (u_tray_end, u_rear_outer),
             "lip_w": (w_bot, p.rear_stop_h_above_felt),
             "lip_x": (-p.x_inner, p.x_inner),
-            "print_rot_z_deg": 45.0,
+            "print_rot_z_deg": -45.0,
         },
         "upper_front": {
             "plane": tier_plane_yz(p.t2_y0, p.t2_z0, p.t2_angle_deg),
@@ -246,7 +251,7 @@ def _bar_specs(p: StandParams) -> dict[str, dict]:
             "lip_u": (-f - p.lip_wall_thk, -f),
             "lip_w": (w_bot, p.front_lip_h_above_felt),
             "lip_x": (p.front_lip_x_start, p.x_inner),
-            "print_rot_z_deg": 45.0,
+            "print_rot_z_deg": -45.0,
         },
         "upper_rear": {
             "plane": tier_plane_yz(p.t2_y0, p.t2_z0, p.t2_angle_deg),
@@ -257,7 +262,7 @@ def _bar_specs(p: StandParams) -> dict[str, dict]:
             "lip_u": (u_tray_end, u_rear_outer),
             "lip_w": (w_bot, p.rear_stop_h_above_felt),
             "lip_x": (-p.x_inner, p.x_inner),
-            "print_rot_z_deg": 45.0,
+            "print_rot_z_deg": -45.0,
         },
         "base_rear": {
             "plane": bd.Plane.XY,
@@ -268,7 +273,7 @@ def _bar_specs(p: StandParams) -> dict[str, dict]:
             "lip_u": None,
             "lip_w": None,
             "lip_x": None,
-            "print_rot_z_deg": 45.0,
+            "print_rot_z_deg": -45.0,
         },
     }
 
@@ -439,14 +444,14 @@ def build_cheek(p: StandParams, side: str, bar_specs: dict[str, dict], cut_morti
 
 
 def orient_cheek_for_print(cheek: bd.Part, side: str) -> bd.Part:
-    """Orient cheek FLAT on Z=0 with smooth outer face on bed and all 5 blind CA mortises facing +Z."""
-    part = cheek.rotate(bd.Axis.Y, -90 if side == "left" else 90)
+    """Orient cheek FLAT on Z=0 (smooth outer face on bed, 5 blind mortises +Z) horizontally along X (away from P1S front edge)."""
+    part = cheek.rotate(bd.Axis.Y, -90 if side == "left" else 90).rotate(bd.Axis.Z, 90)
     bb = part.bounding_box()
     return part.translate((-bb.min.X, -bb.min.Y, -bb.min.Z))
 
 
 def orient_bar_for_print(bar: bd.Part, spec: dict) -> bd.Part:
-    """Orient crossbar FLAT on Z=0 and rotated 45 deg diagonally so 307 mm fits Bambu P1S (~230x230 mm)."""
+    """Orient crossbar FLAT on Z=0 and rotated -45 deg diagonally (top-left to bottom-right), avoiding P1S front-left cutter zone."""
     plane = spec["plane"]
     z_dir = plane.z_dir
     angle_deg = math.degrees(math.atan2(-z_dir.Y, z_dir.Z))
@@ -491,13 +496,14 @@ def build_device_mockups(p: StandParams) -> tuple[bd.Part, bd.Part]:
             (u_shift + 15.0, u_shift + 25.0),
             (3.5, 10.0),
         )
-        # 2. USB-C plug housing (12 x 6.5 mm, 22 mm long)
+        # 2. Sideways 90-degree L-shaped USB-C plug + sweeping cable toward rear!
+        #    (Housing sticks out 15 mm in +X, w in [2.3, 11.3], cable sweeps rearward along +u)
         usb_u = 36.8 if is_xy else 46.5
         unit = unit + _make_box_in_plane(
             pl,
-            (p.synth_width / 2.0 - 0.5, p.synth_width / 2.0 + 22.0),
-            (u_shift + usb_u - 6.0, u_shift + usb_u + 6.0),
-            (3.5, 10.0),
+            (p.synth_width / 2.0 - 0.5, p.synth_width / 2.0 + 15.5),
+            (u_shift + usb_u - 6.0, u_shift + usb_u + 16.0),
+            (2.3, 11.3),
         )
         # 3. 3.5 mm jacks with conservative chunky Ø10 mm plug barrels (r=5.0 mm, 22 mm long)
         jack_us = (48.9, 59.3, 69.7, 80.1) if is_xy else (71.0, 82.0)
@@ -541,11 +547,167 @@ def build_device_mockups(p: StandParams) -> tuple[bd.Part, bd.Part]:
     return synths_list[0] + synths_list[1], decksavers_list[0] + decksavers_list[1]
 
 
+def _footprint_2d(mesh):
+    """Exact 2D XY silhouette polygon of a trimesh for collision-free Bambu P1S plate nesting."""
+    import numpy as np
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+
+    tris = mesh.triangles[:, :, :2]
+    # Keep triangles with non-degenerate XY area
+    v0, v1, v2 = tris[:, 0], tris[:, 1], tris[:, 2]
+    area = 0.5 * np.abs((v1[:, 0] - v0[:, 0]) * (v2[:, 1] - v0[:, 1]) - (v2[:, 0] - v0[:, 0]) * (v1[:, 1] - v0[:, 1]))
+    polys = [Polygon(t) for t, a in zip(tris, area) if a > 0.05]
+    return unary_union(polys).buffer(0.0)
+
+
+def export_bambu_p1s_plates(parts_dir: Path, plates_dir: Path, bed_mm: float = 256.0) -> dict:
+    """Pack all 7 printable parts into ready-to-drop Bambu Studio .3mf plate files (<= 250x250 mm, clears 18x28 mm P1S cutter zone, 0 supports)."""
+    import numpy as np
+    import trimesh
+    from shapely import affinity
+    from shapely.geometry import box as shapely_box
+
+    plates_dir.mkdir(parents=True, exist_ok=True)
+    usable = 250.0  # Conservative safe print area inside 256x256 Bambu Lab P1S bed
+    p1s_exclusion = shapely_box(0.0, 0.0, 18.0, 28.0)  # Bambu Lab P1S front-left filament cutter exclusion zone
+
+    def _load(name: str) -> trimesh.Trimesh:
+        m = trimesh.load(str(parts_dir / f"{name}.stl"), force="mesh")
+        m.apply_translation([-m.bounds[0, 0], -m.bounds[0, 1], -m.bounds[0, 2]])
+        return m
+
+    def _rot_z(m: trimesh.Trimesh, deg: float) -> trimesh.Trimesh:
+        out = m.copy()
+        tf = trimesh.transformations.rotation_matrix(math.radians(deg), [0, 0, 1])
+        out.apply_transform(tf)
+        out.apply_translation([-out.bounds[0, 0], -out.bounds[0, 1], -out.bounds[0, 2]])
+        return out
+
+    def _pack_two(m1: trimesh.Trimesh, m2: trimesh.Trimesh, rot2_deg: float, min_gap: float = 7.0):
+        m2r = _rot_z(m2, rot2_deg)
+        p1 = _footprint_2d(m1)
+        p2 = _footprint_2d(m2r)
+        w1, h1 = float(m1.bounds[1, 0]), float(m1.bounds[1, 1])
+        w2, h2 = float(m2r.bounds[1, 0]), float(m2r.bounds[1, 1])
+
+        best = None
+        xs = np.linspace(-(usable - w1), usable - w2, 51)
+        ys = np.linspace(-(usable - h1), usable - h2, 51)
+        for dx in xs:
+            span_x = max(w1, float(dx) + w2) - min(0.0, float(dx))
+            if span_x > usable:
+                continue
+            for dy in ys:
+                span_y = max(h1, float(dy) + h2) - min(0.0, float(dy))
+                if span_y > usable:
+                    continue
+                p2t = affinity.translate(p2, xoff=float(dx), yoff=float(dy))
+                d = p1.distance(p2t)
+                if d >= min_gap:
+                    score = max(span_x, span_y) - 0.15 * min(d, 15.0)
+                    if best is None or score < best[0]:
+                        best = (score, float(dx), float(dy), float(d), span_x, span_y, m2r)
+        return best
+
+    def _save_plate(filename: str, named_meshes: list[tuple[str, trimesh.Trimesh]], gap_mm: float | None) -> dict:
+        # Center the whole plate group cleanly on the 256x256 Bambu Lab P1S bed!
+        all_min = np.min([m.bounds[0] for _, m in named_meshes], axis=0)
+        all_max = np.max([m.bounds[1] for _, m in named_meshes], axis=0)
+        size_xy = all_max[:2] - all_min[:2]
+        assert size_xy[0] <= usable + 0.1 and size_xy[1] <= usable + 0.1, (
+            f"Plate {filename} exceeds {usable} mm: {size_xy}"
+        )
+        shift_x = (bed_mm - size_xy[0]) / 2.0 - all_min[0]
+        shift_y = (bed_mm - size_xy[1]) / 2.0 - all_min[1]
+
+        scene = trimesh.Scene()
+        min_excl_dist = float("inf")
+        for nm, m in named_meshes:
+            mc = m.copy()
+            mc.apply_translation([shift_x, shift_y, -mc.bounds[0, 2]])
+            fp = _footprint_2d(mc)
+            assert not fp.intersects(p1s_exclusion), (
+                f"Plate {filename} part {nm} collides with Bambu P1S 18x28 mm front-left cutter exclusion zone!"
+            )
+            min_excl_dist = min(min_excl_dist, float(fp.distance(p1s_exclusion)))
+            scene.add_geometry(mc, node_name=nm, geom_name=nm)
+        out_path = plates_dir / filename
+        scene.export(str(out_path))
+        return {
+            "file": str(out_path),
+            "parts": [nm for nm, _ in named_meshes],
+            "footprint_mm": [round(float(size_xy[0]), 1), round(float(size_xy[1]), 1)],
+            "min_part_gap_mm": None if gap_mm is None else round(float(gap_mm), 1),
+            "cutter_zone_clearance_mm": round(min_excl_dist, 1),
+        }
+
+    plates_info: dict[str, dict] = {}
+
+    # Plate 1: Both sculpted cheeks nested head-to-toe (180 deg) if >= 8 mm gap inside 250x250!
+    c_l = _load("01_cheek_left")
+    c_r = _load("02_cheek_right")
+    best_cheeks = None
+    for rot_deg in (180.0, 0.0):
+        cand = _pack_two(c_l, c_r, rot_deg, min_gap=8.0)
+        if cand is not None and (best_cheeks is None or cand[0] < best_cheeks[0]):
+            best_cheeks = cand
+
+    if best_cheeks is not None:
+        _, dx, dy, gap, _, _, c_r_rot = best_cheeks
+        c_r_rot.apply_translation([dx, dy, 0.0])
+        plates_info["plate_1_cheeks"] = _save_plate(
+            "plate_1_cheeks.3mf",
+            [("01_cheek_left", c_l), ("02_cheek_right", c_r_rot)],
+            gap,
+        )
+    else:
+        plates_info["plate_1a_cheek_left"] = _save_plate("plate_1a_cheek_left.3mf", [("01_cheek_left", c_l)], None)
+        plates_info["plate_1b_cheek_right"] = _save_plate("plate_1b_cheek_right.3mf", [("02_cheek_right", c_r)], None)
+
+    # Plate 2: Lower tier front + rear bars parallel at 45 deg
+    b3 = _load("03_bar_lower_front")
+    b4 = _load("04_bar_lower_rear")
+    pack_low = _pack_two(b3, b4, 0.0, min_gap=7.0)
+    assert pack_low is not None, "Lower bars failed to nest on P1S plate"
+    _, dx, dy, gap, _, _, b4_p = pack_low
+    b4_p.apply_translation([dx, dy, 0.0])
+    plates_info["plate_2_bars_lower"] = _save_plate(
+        "plate_2_bars_lower.3mf",
+        [("03_bar_lower_front", b3), ("04_bar_lower_rear", b4_p)],
+        gap,
+    )
+
+    # Plate 3: Upper tier front + rear bars parallel at 45 deg
+    b5 = _load("05_bar_upper_front")
+    b6 = _load("06_bar_upper_rear")
+    pack_up = _pack_two(b5, b6, 0.0, min_gap=7.0)
+    assert pack_up is not None, "Upper bars failed to nest on P1S plate"
+    _, dx, dy, gap, _, _, b6_p = pack_up
+    b6_p.apply_translation([dx, dy, 0.0])
+    plates_info["plate_3_bars_upper"] = _save_plate(
+        "plate_3_bars_upper.3mf",
+        [("05_bar_upper_front", b5), ("06_bar_upper_rear", b6_p)],
+        gap,
+    )
+
+    # Plate 4: Floating rear-leg stretcher bar (45 deg)
+    b7 = _load("07_bar_base_rear")
+    plates_info["plate_4_stretcher"] = _save_plate(
+        "plate_4_stretcher.3mf",
+        [("07_bar_base_rear", b7)],
+        None,
+    )
+
+    return plates_info
+
+
 def export_all(out_dir: Path, p: StandParams | None = None) -> dict:
     p = p or StandParams()
     out_dir.mkdir(parents=True, exist_ok=True)
     parts_dir = out_dir / "parts"
     mockups_dir = out_dir / "mockups"
+    plates_dir = out_dir / "bambu_p1s"
     parts_dir.mkdir(exist_ok=True)
     mockups_dir.mkdir(exist_ok=True)
 
@@ -578,6 +740,9 @@ def export_all(out_dir: Path, p: StandParams | None = None) -> dict:
             "size_mm": [round(bb.size.X, 2), round(bb.size.Y, 2), round(bb.size.Z, 2)],
             "volume_cm3": round(part.volume / 1000.0, 2),
         }
+
+    # Export ready-to-drop Bambu Studio .3mf plate files!
+    bambu_plates = export_bambu_p1s_plates(parts_dir, plates_dir)
 
     # Monolithic bonded assembly for FEA & stability
     cheek_l_fused = build_cheek(p, "left", specs, cut_mortises=False)
@@ -632,6 +797,7 @@ def export_all(out_dir: Path, p: StandParams | None = None) -> dict:
         "tier2_decksaver_com_mm": _tier_com(p.t2_y0, p.t2_z0, p.t2_angle_deg, 24.0),
         "mockups": {"synths_stl": str(synths_stl), "decksavers_stl": str(ds_stl)},
         "parts": printable_manifest,
+        "bambu_p1s_plates": bambu_plates,
     }
     (out_dir / "manifest.json").write_text(json.dumps(meta, indent=2) + "\n")
     return meta
@@ -644,3 +810,6 @@ if __name__ == "__main__":
     print(f"Collision check (mm^3): {meta['collision_check_mm3']}")
     for name, info in meta["parts"].items():
         print(f"  {name}: size={info['size_mm']} mm, vol={info['volume_cm3']} cm^3")
+    print("Bambu Lab P1S ready-to-drop .3mf plates:")
+    for pname, pinfo in meta["bambu_p1s_plates"].items():
+        print(f"  {pname}: parts={pinfo['parts']}, footprint={pinfo['footprint_mm']} mm, gap={pinfo['min_part_gap_mm']} mm")
