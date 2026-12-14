@@ -58,21 +58,21 @@ def render_engineering_closeups(out_dir: Path, renders_dir: Path) -> Path:
     pl = pv.Plotter(off_screen=True, shape=(2, 2), window_size=(1500, 1050))
     pl.set_background("white")
 
-    # 1. Front-left close-up: OP-XY pitchbend clearance
+    # 1. Front-left close-up: OP-XY pitchbend + Left rear lateral stop
     pl.subplot(0, 0)
     pl.add_mesh(stand, color="#3A7CA5", smooth_shading=True, split_sharp_edges=True)
     pl.add_mesh(synths, color="#2B2D42", smooth_shading=True, split_sharp_edges=True)
     pl.add_axes()
-    pl.add_text("Front-Left: OP-XY Pitchbend Clear (84 mm open)", font_size=11, color="black")
-    pl.camera_position = [(-220, -140, 120), (-95, 25, 35), (0, 0, 1)]
+    pl.add_text("Left: Pitchbend Open (84 mm) + Left Rear Side Stop", font_size=11, color="black")
+    pl.camera_position = [(-255, -110, 125), (-110, 55, 42), (0, 0, 1)]
 
-    # 2. Front-right close-up: right-side I/O plugs & power switch clearance
+    # 2. Right-side close-up: All I/O plugs free + Low 3.5 mm Right rear stop behind jacks!
     pl.subplot(0, 1)
     pl.add_mesh(stand, color="#3A7CA5", smooth_shading=True, split_sharp_edges=True)
     pl.add_mesh(synths, color="#2B2D42", smooth_shading=True, split_sharp_edges=True)
     pl.add_axes()
-    pl.add_text("Right Side: All I/O Jacks & Power Switch Free", font_size=11, color="black")
-    pl.camera_position = [(310, 40, 145), (120, 100, 75), (0, 0, 1)]
+    pl.add_text("Right: All I/O Free + Low 3.5 mm Rear Corner Stop", font_size=11, color="black")
+    pl.camera_position = [(315, 55, 145), (132, 105, 72), (0, 0, 1)]
 
     # 3. Side orthographic view with translucent Decksavers on BOTH tiers
     pl.subplot(1, 0)
@@ -80,16 +80,16 @@ def render_engineering_closeups(out_dir: Path, renders_dir: Path) -> Path:
     pl.add_mesh(synths, color="#2B2D42", smooth_shading=True, split_sharp_edges=True)
     pl.add_mesh(decksavers, color="#F4A261", opacity=0.38, smooth_shading=True, split_sharp_edges=True)
     pl.add_axes()
-    pl.add_text("Side Profile: Decksavers Seated + Lift Clearance", font_size=11, color="black")
+    pl.add_text("Side Profile: Dual Truss + Decksavers Lift Clearance", font_size=11, color="black")
     pl.view_yz()
     pl.camera.parallel_projection = True
     pl.reset_camera()
 
-    # 4. Print orientation view of Left Cheek showing blind CA-glue mortise pockets facing +Z
+    # 4. Print orientation view of Left Cheek showing 3 blind mortises + 2 U-saddles facing UP
     pl.subplot(1, 1)
     pl.add_mesh(cheek_l, color="#4A90D9", smooth_shading=True, split_sharp_edges=True)
     pl.add_axes()
-    pl.add_text("Left Cheek on P1S Bed: 5 Blind CA Mortises Facing Up", font_size=11, color="black")
+    pl.add_text("11 mm Dual-Truss Cheek on P1S Bed (0 Supports)", font_size=11, color="black")
     pl.camera_position = "iso"
     pl.reset_camera()
 
@@ -115,7 +115,7 @@ def main() -> None:
     # 1. PER-PART PRINTABILITY & BAMBU LAB P1S SLICING
     # =========================================================================
     print("=" * 72)
-    print("1. PRINTABILITY & BAMBU LAB P1S SLICING (PLA, 0.20 mm, 4 walls, 20% gyroid)")
+    print("1. PRINTABILITY & BAMBU LAB P1S SLICING (PLA, 0.20 mm, 3 walls, 15% gyroid)")
     print("=" * 72)
 
     total_grams = 0.0
@@ -124,7 +124,6 @@ def main() -> None:
 
     for pname, info in manifest["parts"].items():
         stl_p = Path(info["stl"])
-        # Check against conservative Bambu Lab P1S usable area 250x250x250 mm (bed is 256x256x256)
         rep = check_mesh(stl_p, build_volume_mm=(250.0, 250.0, 250.0), max_overhang_deg=45.0)
         print(rep.summary())
         results["parts_printability"][pname] = {
@@ -137,14 +136,13 @@ def main() -> None:
             "warnings": rep.warnings,
         }
 
-        # Avoid re-slicing geometrically identical lower/upper bar pairs
         cache_key = pname.replace("upper", "lower") if "bar_upper_" in pname else pname
         if cache_key not in slice_cache:
             sl = estimate_slice(
                 stl_p,
                 layer_height_mm=0.20,
-                perimeters=4,
-                infill_pct=20,
+                perimeters=3,
+                infill_pct=15,
                 material="PLA",
             )
             slice_cache[cache_key] = (sl.filament_g, sl.estimated_time_s, sl.estimated_time_str)
@@ -162,7 +160,7 @@ def main() -> None:
         "time_s": total_time_s,
         "time_str": f"{total_h}h {total_m}m",
     }
-    print(f"\n>>> TOTAL STAND PRINT: {total_grams:.1f} g PLA (~{total_h}h {total_m}m PrusaSlicer baseline; faster on P1S)")
+    print(f"\n>>> TOTAL STAND PRINT (V2): {total_grams:.1f} g PLA (~{total_h}h {total_m}m PrusaSlicer baseline; faster on P1S)")
 
     # =========================================================================
     # 2. STABILITY, TIPPING, BUTTON-PRESS & SLIDING ANALYSIS
@@ -176,11 +174,9 @@ def main() -> None:
     com_ds1 = tuple(manifest["tier1_decksaver_com_mm"])
     com_ds2 = tuple(manifest["tier2_decksaver_com_mm"])
 
-    # Worst-case press point on upper tier: top-rear encoder / edge of upper synth (u=96 mm, w=20 mm)
     u_press_y, u_press_z = tier_to_world(p.t2_y0, p.t2_z0, p.t2_angle_deg, 96.0, 20.0)
-    # Normal to 30 deg surface pointing DOWN & BACKWARD into the upper synth: (0, +sin 30, -cos 30)
     a2 = math.radians(p.t2_angle_deg)
-    press_20n_normal = (0.0, 20.0 * math.sin(a2), -20.0 * math.cos(a2))  # (0, +10.0 N, -17.32 N)
+    press_20n_normal = (0.0, 20.0 * math.sin(a2), -20.0 * math.cos(a2))
 
     scenarios = {
         "A_recommended_opxy_bottom_op1f_top_20N_press": {
@@ -221,16 +217,15 @@ def main() -> None:
             stand_mass_kg=stand_mass_kg,
             payloads=cfg["payloads"],
             loads=cfg["loads"],
-            friction_mu=0.70,  # Silicone desk pads
+            friction_mu=0.70,
         )
         rep_bare = analyze_stability(
             asm_stl,
             stand_mass_kg=stand_mass_kg,
             payloads=cfg["payloads"],
             loads=cfg["loads"],
-            friction_mu=0.25,  # Bare PLA on smooth desk
+            friction_mu=0.25,
         )
-        # Critical tipping forces from this state
         f_tip_down_rear = max_force_before_tip_n(
             rep_silicone.support_polygon,
             rep_silicone.z_base_mm,
@@ -255,7 +250,6 @@ def main() -> None:
             (0.0, u_press_y, u_press_z),
             (0.0, 1.0, 0.0),
         )
-        # Overhanging right-edge press (X = +138 mm, right end of upper synth!)
         f_tip_right_edge = max_force_before_tip_n(
             rep_silicone.support_polygon,
             rep_silicone.z_base_mm,
@@ -294,7 +288,6 @@ def main() -> None:
         if sname == "D_asymmetric_only_opxy_on_upper_tier_20N_press":
             worst_report = rep_silicone
 
-    # Dynamic MuJoCo check on worst-case Scenario D (empty bottom, 900g OP-XY on top, 20N normal press!)
     mj_d = simulate_mujoco_stability(
         asm_stl,
         stand_mass_kg=stand_mass_kg,
@@ -316,13 +309,12 @@ def main() -> None:
     }
 
     # =========================================================================
-    # 3. 3D STRUCTURAL FEA (GMSH C3D10 + CALCULIX CCX — STATIC & MODAL)
+    # 3. 3D STRUCTURAL FEA (GMSH C3D10 + CALCULIX CCX — 3 WALLS / 15% INFILL)
     # =========================================================================
     print("\n" + "=" * 72)
-    print("3. 3D STRUCTURAL FEA (Gmsh C3D10 + CalculiX ccx, PLA 4 walls / 20% infill)")
+    print("3. 3D STRUCTURAL FEA (Gmsh C3D10 + CalculiX ccx, PLA 3 walls / 15% infill)")
     print("=" * 72)
 
-    # Select Tier 1 shelf top nodes (within 1.5 mm of Tier 1 PLA shelf plane w=-1, u in [0, 108])
     a1 = math.radians(p.t1_angle_deg)
     ca1, sa1 = math.cos(a1), math.sin(a1)
     ca2, sa2 = math.cos(a2), math.sin(a2)
@@ -331,32 +323,35 @@ def main() -> None:
         dy, dz = y - p.t1_y0, z - p.t1_z0
         u = dy * ca1 + dz * sa1
         w = -dy * sa1 + dz * ca1
-        return (-124.5 <= x <= 124.5) and (0.0 <= u <= 108.0) and (-2.5 <= w <= 0.5)
+        return (-146.0 <= x <= 146.0) and (0.0 <= u <= 108.0) and (-2.5 <= w <= 0.5)
 
     def on_tier2_shelf(x: float, y: float, z: float) -> bool:
         dy, dz = y - p.t2_y0, z - p.t2_z0
         u = dy * ca2 + dz * sa2
         w = -dy * sa2 + dz * ca2
-        return (-124.5 <= x <= 124.5) and (0.0 <= u <= 108.0) and (-2.5 <= w <= 0.5)
+        return (-146.0 <= x <= 146.0) and (0.0 <= u <= 108.0) and (-2.5 <= w <= 0.5)
 
-    # Load Case:
-    # - Tier 1: OP-1F (5.8 N) + Decksaver (2.4 N) = 8.2 N downward
-    # - Tier 2: OP-XY (8.8 N) + Decksaver (2.4 N) + HEAVY 25 N normal press on 30 deg shelf!
-    #   Normal press (25 N): Fy = +25*sin(30) = +12.5 N, Fz = -25*cos(30) = -21.65 N
-    #   Total Tier 2 load: (0, +12.5 N, -32.85 N) (~35.1 N vector!)
+    # Also include a 12 N lateral push against the Upper Left Side Stop (simulating plugging in a tight USB-C cable!)
+    def on_tier2_left_stop(x: float, y: float, z: float) -> bool:
+        dy, dz = y - p.t2_y0, z - p.t2_z0
+        u = dy * ca2 + dz * sa2
+        w = -dy * sa2 + dz * ca2
+        return (x <= -145.5) and (92.0 <= u <= 110.0) and (-1.0 <= w <= 7.0)
+
     fea_static = run_static_fea(
         step_path=asm_step,
         fixed_selector=lambda x, y, z: z <= 0.2,
         force_regions=[
             ForceRegion("tier1_op1f_load", on_tier1_shelf, (0.0, 0.0, -8.2)),
             ForceRegion("tier2_opxy_plus_25N_press", on_tier2_shelf, (0.0, 12.5, -32.85)),
+            ForceRegion("tier2_cable_plug_lateral_12N", on_tier2_left_stop, (-12.0, 0.0, 0.0)),
         ],
         material="PLA",
-        infill_pct=20.0,
-        perimeters=4,
+        infill_pct=15.0,
+        perimeters=3,
         gravity=True,
-        mesh_min_mm=4.5,
-        mesh_max_mm=9.0,
+        mesh_min_mm=4.0,
+        mesh_max_mm=8.5,
         out_vtu_path=out_dir / "stand_fea.vtu",
     )
     print(fea_static.summary())
@@ -366,10 +361,10 @@ def main() -> None:
         fixed_selector=lambda x, y, z: z <= 0.2,
         num_modes=4,
         material="PLA",
-        infill_pct=20.0,
-        perimeters=4,
-        mesh_min_mm=5.5,
-        mesh_max_mm=11.0,
+        infill_pct=15.0,
+        perimeters=3,
+        mesh_min_mm=5.0,
+        mesh_max_mm=10.0,
     )
     print(fea_modal.summary())
 
@@ -399,25 +394,25 @@ def main() -> None:
     render_multiview(
         asm_stl,
         renders_dir / "01_stand_multiview.png",
-        title="OP-1F + OP-XY Dual Stand (15/30 deg)",
+        title="OP-1F + OP-XY Dual Stand V2 (Lightweight + Lateral Stops)",
         colors=("#3A7CA5",),
     )
     render_multiview(
         [asm_stl, out_dir / "mockups" / "synths_opxy_op1f.stl"],
         renders_dir / "02_assembly_synths.png",
-        title="Stand + OP-XY (Lower) & OP-1F (Upper)",
+        title="Stand V2 + OP-XY (Lower) & OP-1F (Upper)",
         colors=("#3A7CA5", "#2B2D42"),
     )
     render_multiview(
         [asm_stl, out_dir / "mockups" / "synths_opxy_op1f.stl", out_dir / "mockups" / "decksavers.stl"],
         renders_dir / "03_assembly_with_decksavers.png",
-        title="Stand + Both Synths + Decksavers Seated",
+        title="Stand V2 + Both Synths + Decksavers Seated",
         colors=("#3A7CA5", "#2B2D42", "#F4A261"),
         opacities=(1.0, 1.0, 0.35),
     )
     render_engineering_closeups(out_dir, renders_dir)
     render_overhangs(out_dir / "parts" / "01_cheek_left.stl", renders_dir / "05_overhangs_cheek_left.png")
-    render_overhangs(out_dir / "parts" / "03_bar_lower_front.stl", renders_dir / "06_overhangs_bar_front.png")
+    render_overhangs(out_dir / "parts" / "04_bar_lower_rear.stl", renders_dir / "06_overhangs_bar_rear_lateral.png")
     if worst_report is not None:
         render_stability(
             worst_report,

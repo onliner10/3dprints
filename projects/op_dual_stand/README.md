@@ -1,91 +1,94 @@
-# Stojak biurkowy 2-poziomowy: Teenage Engineering OP-1 Field + OP-XY (z Decksaverami)
+# Stojak biurkowy 2-poziomowy V2: Teenage Engineering OP-1 Field + OP-XY (z Decksaverami)
 
-Parametryczny, dwupoziomowy stojak biurkowy zaprojektowany pod **Bambu Lab P1S** (`256 × 256 × 256 mm`), klejony **cyjanoakrylem (CA)** na głębokich złączach wpust–wypust z mechanicznym oparciem na progach.
+Parametryczny, lekki (`239,5 g` PLA) i w pełni stabilny stojak dwupoziomowy zaprojektowany pod **Bambu Lab P1S** (`256 × 256 × 256 mm`), klejony **cyjanoakrylem (CA)** bez śrub, wyposażony w **wyklejane filcem opory boczne (lewo + prawo)** oraz podwójną kratownicę.
 
-## Najważniejsze cechy konstrukcyjne
+## Najważniejsze cechy wersji V2
 
-- **Pełna zamienność pięter**: oba poziomy (`15°` dolny / `30°` górny) mieszczą zarówno **OP-1 Field** (`288 × 102 × 29 mm`, `589 g`), jak i **OP-XY** (`288 × 102 × 29 mm`, `900 g`).
-  - *Zalecany układ*: cięższy **OP-XY na dole (`15°`)**, lżejszy **OP-1 Field na górze (`30°`)** (najniższy środek ciężkości), ale stojak został zweryfikowany także w wariancie odwrotnym oraz z pustym dolnym piętrem!
-- **Kompatybilność z Decksaverem (`DS-PC-OP1XY`, `290 × 105 × 27 mm`)**:
-  - Głębokość gniazda między warstwami filcu to `107 mm` (`105 mm` Decksaver + `2 mm` luzu), więc oba urządzenia stoją pewnie zarówno bez pokryw, jak i z nałożonymi Decksaverami.
-  - Górne piętro cofnięte jest za tylną krawędź dolnego (`Y2_front = 129 mm` wobec tylnej krawędzi dolnego Decksavera przy `Y ≈ 119 mm`), dzięki czemu dolny Decksaver można zdejmować i zakładać pionowo do góry **bez wyjmowania syntezatora ze stojaka**.
-- **Zero zasłaniania pitchbendu i portów**:
-  - **Pitchbend OP-XY** (przód–lewa krawędź): przedni ogranicznik na obu poziomach zaczyna się dopiero `84 mm` od lewej krawędzi urządzenia (`X = -60 mm`), dając pełny, niezakłócony dostęp kciukiem i zero ryzyka uciskania sensora.
-  - **Wszystkie złącza i włącznik zasilania** (prawa krawędź obu urządzeń): rama ma szerokość zewnętrzną `248 mm`, więc prawa krawędź syntezatorów wystaje swobodnie `20 mm` w powietrzu — zero kolizji z wtykami 3,5 mm, USB-C ani przełącznikiem zasilania.
-  - **Okna kablowe w bokach**: wycięcia kratownicowe w obu bokach pozwalają estetycznie poprowadzić przewody pod stojakiem do tyłu biurka.
-- **Ochrona anodowanego aluminium (1 mm filc)**:
-  - Wszystkie powierzchnie styku z urządzeniami (półki, wewnętrzna ścianka przedniego ogranicznika i tylnego oporu) zostały odsunięte o dokładnie `1,0 mm` na samoprzylepny filc.
+- **Oszczędność 47,7% filamentu względem V1 (`457,5 g` → `239,5 g` PLA)** przy **większym zapasie stabilności**:
+  - `11 mm` boki z podwójną kratownicą (duże okno tylne + okno przednie na kable), smukłe belki L-profilowe (`14 × 9,5 mm`), ustawienia druku `3 obrysy / 15% gyroid`.
+  - Przesunięcie obu poziomów o `6 mm` w przód nad dłuższą podstawą `249 mm` zwiększyło margines przeciw wywróceniu nawet w skrajnym teście z pustym dolnym piętrem (`+15,3 mm` vs `+11,6 mm` w V1)!
+- **Pozytywna blokada boczna (lewo + prawo) bez rysowania i bez zasłaniania portów**:
+  - Tylne belki półek (`04_bar_lower_rear`, `06_bar_upper_rear`) mają pełną szerokość **`303 mm`** (wchodzą z góry w mechaniczne siodła U obu boków i mają własne ograniczniki boczne z fazą prowadzącą `45°`):
+    - **Prześwit między warstwami `1 mm` filcu**: **`291,0 mm`** — mieści Decksaver `DS-PC-OP1XY` (`290 mm`) z zapasem `0,5 mm/stronę`, a gołemu syntezatorowi (`288 mm`) daje maks. `±1,5 mm` luzu bez kontaktu metal–PLA.
+    - **Lewy tylny opór narożny (`6,5 mm` ponad filc)**: przyjmuje siłę wpinania wtyków USB-C / jack z prawej strony; z dala od przedniego pitchbendu OP-XY.
+    - **Prawy tylny opór narożny (`3,5 mm` ponad filc, strefa `u = 96..108 mm`)**: zatrzymuje przesuwanie w prawo przy wyciąganiu wtyczek, pozostając **`4,5 mm` za ostatnim gniazdem 3,5 mm** i poniżej linii wszystkich złączy oraz włącznika zasilania.
+- **Pełna zamienność pięter (`15°` dół / `30°` góra) i pełna kompatybilność z Decksaverem**:
+  - Oba poziomy mieszczą zamiennie **OP-1 Field** (`589 g`) i **OP-XY** (`900 g`), również z założonymi pokrywami **Decksaver `DS-PC-OP1XY`** (`290 × 105 × 27 mm`).
+  - Głębokość gniazda między filcami: **`107 mm`** (`105 mm` Decksaver + `2 mm` luzu); dolny Decksaver zdejmuje się pionowo do góry bez wyjmowania syntezatora.
+- **Zero zasłaniania pitchbendu i portów (`0,0 mm³` kolizji)**:
+  - **Pitchbend OP-XY**: przedni ogranicznik na obu poziomach zaczyna się dopiero `84 mm` od lewej krawędzi (`X = -60 mm`).
+  - **Porty I/O**: wszystkie gniazda 3,5 mm, USB-C i włącznik po prawej stronie są w 100% otwarte.
 - **Złącza klejone CA (bez śrub)**:
-  - 5 belek poprzecznych wchodzi czopami na głębokość `9,7 mm` w ślepe gniazda (`10,0 mm`) wewnątrz `16 mm` boków (zewnętrzne boki są gładkie, bez widocznych łączeń).
-  - Luz klejowy `0,15 mm` na stronę (optymalny pod gęsty/żelowy cyjanoakryl), progi mechaniczne przenoszące obciążenia bezpośrednio na boki oraz fazy rozruchowe `0,8 mm` ułatwiające pasowanie.
+  - 3 belki (`lower_front`, `upper_front`, `base_rear`) wchodzą czopami `6,7 mm` w ślepe gniazda `7,0 mm` (zewnętrzne ścianki boków pozostają gładkie, `4,0 mm` pełnego materiału).
+  - 2 pełnoszerokościowe belki tylne `303 mm` wpadają z góry w otwarte **siodła U** z tylnym progiem blokującym i dwoma samocentrującymi wypustkami opierającymi się o wewnętrzne ścianki boków.
 
 ---
 
 ## Ustawienia druku na Bambu Lab P1S
 
-Wszystkie 7 plików w [`out/parts/`](out/parts/) jest **już ułożonych na płasko w docelowej orientacji druku** (bez obracania w Bambu Studio) i ma dokładnie **`0,0 mm²` nawisów > 45° — drukowanie 100% BEZ PODPÓR**.
+Wszystkie 7 plików w [`out/parts/`](out/parts/) jest **już ułożonych na płasko w docelowej orientacji druku** (w tym tylne belki `303 mm` obrócone o `45°` po przekątnej!) i ma **`0,0 mm²` nawisów > 45° — drukowanie 100% BEZ PODPÓR**.
 
-| Plik STL / STEP | Wymiary na stole P1S [mm] | Orientacja (gotowa w pliku) | Masa PLA [g] |
+| Plik STL / STEP | Wymiary na stole P1S [mm] | Orientacja / Płyta P1S | Masa PLA [g] |
 |---|---:|---|---:|
-| `01_cheek_left.stl` | `146,3 × 246,0 × 16,0` | Płyta 1 (gniazda CA do góry) | `100,7 g` |
-| `02_cheek_right.stl` | `146,3 × 246,0 × 16,0` | Płyta 2 (gniazda CA do góry) | `102,8 g` |
-| `03_bar_lower_front.stl` | `235,4 × 29,5 × 24,0` | Płyta 3 (na płasko) | `51,3 g` |
-| `04_bar_lower_rear.stl` | `235,4 × 28,5 × 22,5` | Płyta 3 (na płasko) | `52,7 g` |
-| `05_bar_upper_front.stl` | `235,4 × 29,5 × 24,0` | Płyta 3 (identyczna z `03`) | `51,3 g` |
-| `06_bar_upper_rear.stl` | `235,4 × 28,5 × 22,5` | Płyta 3 (identyczna z `04`) | `52,7 g` |
-| `07_bar_base_rear.stl` | `235,4 × 24,0 × 18,0` | Płyta 3 (do góry dnem — wnęki silikonowe u góry) | `46,1 g` |
-| **RAZEM** | **3 płyty robocze P1S** | **0 podpór** | **`457,5 g`** |
+| `01_cheek_left.stl` | `133,1 × 249,0 × 11,0` | Płyta 1 (gniazda CA i siodła U do góry) | `50,2 g` |
+| `02_cheek_right.stl` | `133,1 × 249,0 × 11,0` | Płyta 1 (obrócona 180° naprzemiennie z lewym bokiem) | `51,2 g` |
+| `04_bar_lower_rear.stl` | `227,1 × 227,1 × 17,0` | Płyta 2 (gotowe `45°` po przekątnej!) | `34,8 g` |
+| `06_bar_upper_rear.stl` | `227,1 × 227,1 × 17,0` | Płyta 2 (równolegle obok `04`, lub osobno) | `34,8 g` |
+| `03_bar_lower_front.stl` | `235,4 × 19,5 × 18,0` | Płyta 3 (na płasko) | `25,3 g` |
+| `05_bar_upper_front.stl` | `235,4 × 19,5 × 18,0` | Płyta 3 (identyczna z `03`) | `25,3 g` |
+| `07_bar_base_rear.stl` | `235,4 × 15,0 × 10,0` | Płyta 3 (do góry dnem — wnęki silikonowe u góry) | `17,8 g` |
+| **RAZEM (V2)** | **3 płyty robocze P1S** | **0 podpór · 7/7 watertight** | **`239,5 g`** |
 
 ### Zalecane parametry w Bambu Studio
 - **Filament**: PLA lub PLA+ (np. Bambu PLA Matte / Tough / PLA+)
 - **Dysza / warstwa**: `0,4 mm` / wysokość warstwy **`0,20 mm`**
-- **Obrysy (Wall loops)**: **`4`** (kluczowe dla wysokiej sztywności i wytrzymałości gniazd CA)
-- **Wypełnienie**: **`20% Gyroid`**
+- **Obrysy (Wall loops)**: **`3`**
+- **Wypełnienie**: **`15% Gyroid`**
 - **Górne / dolne warstwy pełne**: `5 / 5`
 - **Podpory**: **WYŁĄCZONE (None)**
-- **Brim**: nie wymagany (każda część ma dużą płaską powierzchnię styku ze stołem; na gładkiej płycie można ewentualnie włączyć *Outer brim only* dla belek `235 mm` przeciw podwijaniu narożników).
+- **Brim**: na płycie Textured PEI nie wymagany (przy gładkiej płycie można dodać 3 mm *Outer brim* na długich belkach przeciw podwijaniu końców).
 
 ---
 
 ## Montaż (klejenie cyjanoakrylem) i wyklejanie filcu / silikonu
 
 ### 1. Przymiarka na sucho (*dry-fit*) — OBOWIĄZKOWO przed klejeniem!
-1. Włóż wszystkie 5 belek w ślepe gniazda jednego boku (belki `03`/`05` są zamienne, `04`/`06` też; **wycięcie pod pitchbend na belkach przednich `03`/`05` musi być po stronie LEWEGO boku `01_cheek_left`** — tego bez przedniego progu!).
-2. Nałóż drugi bok i sprawdź, czy całość schodzi się równo bez naprężeń oraz czy stojak leży płasko na blacie bez kołysania.
-3. W razie lekkiego oporu na czopie (np. minimalna „stopa słonia”) delikatnie przeszlifuj czop papierem ściernym 220–400.
+1. Wsuń 3 belki z czopami (`03`, `05`, `07`) w ślepe gniazda jednego boku. **Uwaga**: wycięcie pod pitchbend na belkach przednich (`03`/`05`) musi trafić po stronie **LEWEGO boku `01_cheek_left`** (tego bez przedniego progu!).
+2. Nałóż drugi bok i postaw ramę na równym blacie.
+3. Włóż z góry obie tylne belki `303 mm` (`04`, `06`) w siodła U — wyższy lewy opór (`6,5 mm`) musi być po stronie **LEWEGO boku**, a niższy prawy (`3,5 mm`) po stronie **PRAWEGO boku**; wewnętrzne wypustki samocentrujące powinny gładko oprzeć się o wewnętrzne ścianki boków.
 
 ### 2. Klejenie cyjanoakrylem (CA)
-- Użyj **gęstego lub żelowego cyjanoakrylu (CA Gel / Medium)** — nie spływa i idealnie wypełnia szczelinę `0,15 mm`.
-- Klej najpierw wszystkie 5 czopów w gniazdach jednego boku, odczekaj ~30 s, następnie nałóż żel CA do 5 gniazd drugiego boku, nasuń go na czopy, postaw stojak na płaskim blacie i dociśnij równo (np. ściskiem stolarskim przez szmatkę lub ciężkimi książkami) przez 5–10 minut.
-- Łączna powierzchnia klejenia na ścinanie to **> 5 400 mm²**, a ciężar urządzeń i nacisk dłoni przenoszą bezpośrednio progi mechaniczne boków.
+- Użyj **gęstego lub żelowego cyjanoakrylu (CA Gel / Medium)** — idealnie wypełnia luz `0,15 mm/stronę`.
+- Sklej najpierw 3 belki czopowe (`03`, `05`, `07`) między oboma bokami, ustaw ramę płasko na blacie (sprawdź geometrię i brak kołysania), a następnie nałóż żel CA w oba siodła U i wciśnij z góry tylne belki `04` i `06`, dociskając je równomiernie przez 5 minut.
 
-### 3. Wyklejenie samoprzylepnym filcem `1 mm` (góra — styk z urządzeniami)
-Potrzebny 1 arkusz A4 samoprzylepnego filcu o grubości `1 mm`. Dotnij paski:
-- **Półki na bokach (4 szt.)**: `15 × 106 mm` (po jednym na każdy bok dolnego i górnego poziomu)
-- **Wewnętrzne ścianki przednich ograniczników (2 szt.)**: `8 × 182 mm` (od `X = -60` do końca prawego boku)
-- **Wewnętrzne ścianki tylnych ograniczników (2 szt.)**: `6,5 × 244 mm`
-- *(Opcjonalnie)* dodatkowe paski `15 × 214 mm` na górnych płaszczyznach belek przednich/tylnych dla pełnego podparcia pod całą szerokością obudowy.
+### 3. Wyklejenie samoprzylepnym filcem `1 mm` (góra — styk ze sprzętem)
+Wystarczy 1 arkusz A4 samoprzylepnego filcu o grubości `1 mm`. Dotnij paski:
+- **Półki na bokach (4 szt.)**: `11 × 94 mm` (na górne krawędzie boków przed tylną belką)
+- **Półka na tylnych belkach (2 szt.)**: `13 × 291 mm` (ciągły pasek na całej szerokości między bocznymi oporami!)
+- **Wewnętrzne ścianki przednich ograniczników (2 szt.)**: `7 × 182 mm` (od `X = -60` do końca prawego boku)
+- **Wewnętrzne ścianki tylnych ograniczników (2 szt.)**: `6 × 291 mm`
+- **Lewy tylny opór boczny (2 szt.)**: `6 × 13 mm` (wewnętrzna ścianka przy `X = -146,5`)
+- **Prawy tylny opór boczny (2 szt.)**: `3,5 × 11 mm` (wewnętrzna ścianka przy `X = +146,5`)
 
-### 4. Podkładki antypoślizgowe pod spód (8 wnęk `16 × 11 × 1 mm`)
-- **WAŻNE**: na spód stojaka (styk z biurkiem) **nie przyklejaj filcu**, ponieważ filc na gładkim blacie jest śliski!
-- W 8 dolnych wnękach (po 3 w każdym boku + 2 w tylnej belce dolnej) przyklej standardowe **samoprzylepne odbojniki silikonowe / gumowe** (`Ø10–12 mm` lub prostokąty `15 × 10 mm`, grubość `1,5–2,0 mm`). Symulacja pokazała, że podnoszą one zapas przeciw poślizgowi z `0,91×` (gołe PLA) do **`2,55×`**.
+### 4. Podkładki antypoślizgowe pod spód (8 wnęk `15 × 8,5 × 1 mm`)
+- **WAŻNE**: na spód stojaka **nie przyklejaj filcu** (ślizga się na blacie!).
+- W 8 dolnych wnękach (po 3 w każdym boku + 2 w belce `07_bar_base_rear`) wklej standardowe **samoprzylepne odbojniki silikonowe / gumowe** (`Ø8–10 mm` lub prostokąty `15 × 8 mm`, grubość `1,5–2,0 mm`). Podnoszą one zapas przeciw poślizgowi z `0,86×` (gołe PLA) do **`2,40×`**.
 
 ---
 
-## Podsumowanie weryfikacji inżynierskiej (`simulate.py`)
+## Podsumowanie weryfikacji inżynierskiej (`simulate.py` — V1 vs V2)
 
-| Test / Symulacja | Wynik | Status |
-|---|---|---|
-| Kolizja B-Rep: stojak vs syntezatory + pitchbend + wtyki prawe | **`0,0 mm³`** | PASS |
-| Kolizja B-Rep: stojak vs oba Decksavery `DS-PC-OP1XY` | **`0,0 mm³`** | PASS |
-| Drukowalność 7 części na Bambu P1S (`<= 250 mm`, szczelność, nawisy >45°) | **7/7 watertight, `0,0 mm²` nawisów** | PASS |
-| Stabilność A (OP-XY dół, OP-1F góra + nacisk 20 N prostopadle do 30°) | Kąt wywr. **`60,3°`**, zapas CoP **`+47,4 mm`**, `F_tip = 67,0 N` (~6,8 kg), `SF poślizgu = 2,55×` | PASS |
-| Stabilność B (wariant odwrócony: cięższy OP-XY na górze + 20 N) | Kąt wywr. **`54,8°`**, zapas CoP **`+38,5 mm`**, `F_tip = 58,2 N` (~5,9 kg) | PASS |
-| Stabilność C (oba urządzenia + oba Decksavery, 2,43 kg) | Kąt wywr. **`54,8°`**, zapas CoM **`+116,3 mm`** | PASS |
-| Stabilność D (skrajny: **puste dolne piętro**, tylko 900 g OP-XY na górze + 20 N) | Kąt wywr. **`40,7°`**, zapas CoP **`+11,6 mm`**, `F_tip = 29,7 N`, MuJoCo: **`0,04°` przechyłu** | PASS |
-| Nacisk pionowy na wystającą prawą krawędź syntezatora (`X = 138 mm`) | `F_tip = 168,5 N` (~17 kg) | PASS |
-| 3D FEA statyczne (CalculiX `C3D10`, 42,9 N w tym 25 N nacisku na górne piętro) | Max ugięcie **`0,045 mm`**, sztywność **`964 N/mm`**, max von Mises **`0,46 MPa`**, `SF_XY = 98,8×`, **`SF_Z = 48,3×`** | PASS |
-| 3D FEA modalne (drgania własne) | `f1 = 314,6 Hz` (brak rezonansu / „pływania” przy graniu) | PASS |
+| Test / Symulacja | V1 (`457,5 g`) | **V2 (`239,5 g`, -47,7%)** | Status |
+|---|---|---|---|
+| Kolizja B-Rep: syntezatory + pitchbend + wtyki prawe / Decksavery | `0,0 / 0,0 mm³` | **`0,0 / 0,0 mm³`** | PASS |
+| Drukowalność 7 części na Bambu P1S (`<= 250 mm`, nawisy >45°) | 7/7 OK, `0,0 mm²` | **7/7 watertight, `0,0 mm²`** | PASS |
+| Stabilność A (OP-XY dół, OP-1F góra + 20 N prostopadle do 30°) | Kąt `60,3°`, CoP `+47,4 mm`, `F_tip = 67,0 N` | **Kąt `58,2°`, CoP `+54,2 mm`, `F_tip = 87,8 N` (~9 kg), `SF poślizgu = 2,40×`** | PASS |
+| Stabilność B (odwrócony: cięższy OP-XY góra + 20 N) | Kąt `54,8°`, CoP `+38,5 mm`, `F_tip = 58,2 N` | **Kąt `56,7°`, CoP `+44,7 mm`, `F_tip = 76,0 N` (~7,7 kg)** | PASS |
+| Stabilność C (oba urządzenia + oba Decksavery, `2,21 kg`) | Kąt `54,8°`, CoM `+116,3 mm` | **Kąt `55,9°`, CoM `+121,7 mm`, `F_tip = 100,7 N`** | PASS |
+| Stabilność D (skrajny: **puste dolne piętro**, tylko OP-XY na górze + 20 N) | Kąt `40,7°`, CoP `+11,6 mm`, `F_tip = 29,7 N` | **Kąt `41,0°`, CoP `+15,3 mm`, `F_tip = 35,9 N`, MuJoCo: `0,04°` przechyłu** | PASS |
+| Nacisk pionowy na wystającą prawą krawędź (`X = +138 mm`) | `F_tip = 168,5 N` | **`F_tip = 129,0 N` (~13,2 kg)** | PASS |
+| 3D FEA statyczne (CalculiX `C3D10`, `44,6 N` w tym **`12 N` boczne w lewy opór**) | `0,045 mm`, `0,46 MPa`, `SF_Z = 48,3×` | **Max ugięcie `0,267 mm`, sztywność `167 N/mm`, max VM `1,27 MPa`, `SF_XY = 35,3×`, `SF_Z = 17,3×`** | PASS |
+| 3D FEA modalne (1. częstotliwość własna) | `f1 = 314,6 Hz` | **`f1 = 186,1 Hz`** (zero pływania / rezonansu) | PASS |
 
 ### Jak odtworzyć pliki i symulacje
 
